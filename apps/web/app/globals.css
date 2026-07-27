@@ -1,0 +1,192 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --ink: #171a1f;
+  --paper: #f3f2ee;
+  --blue: #213a8f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Arial Nova", Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled,
+input:disabled,
+select:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+::selection {
+  background: rgba(33, 58, 143, 0.18);
+}
+
+@layer components {
+  .panel {
+    @apply rounded-xl border border-black/10 bg-white shadow-panel;
+  }
+
+  .page-title {
+    @apply mt-1 text-3xl font-semibold tracking-[-0.04em] sm:text-[2.25rem] sm:leading-[1.12];
+  }
+
+  .eyebrow {
+    @apply text-[10px] font-bold uppercase tracking-[0.16em] text-owblue;
+  }
+
+  .btn-primary {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-md bg-ink px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-owblue;
+  }
+
+  .btn-secondary {
+    @apply inline-flex min-h-10 items-center gap-2 rounded-md border border-black/15 bg-white px-4 py-2.5 text-xs font-semibold text-black transition hover:border-black/30 hover:bg-black/[0.025] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-owblue;
+  }
+
+  .btn-quiet {
+    @apply inline-flex min-h-9 items-center justify-center rounded-md px-3 py-2 text-xs font-semibold text-black/55 transition hover:bg-black/[0.04] hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-owblue;
+  }
+
+  .field {
+    @apply block h-10 w-full rounded-md border border-black/15 bg-white px-3 text-xs text-black outline-none transition placeholder:text-black/30 hover:border-black/25 focus:border-owblue focus:ring-2 focus:ring-owblue/10;
+  }
+
+  .label-text {
+    @apply flex items-center gap-1.5 text-xs font-semibold;
+  }
+
+  .help-text {
+    @apply mt-1.5 block text-[10px] leading-4 text-black/45;
+  }
+
+  .info-dot {
+    @apply grid h-4 w-4 cursor-help place-items-center rounded-full border border-black/15 text-[9px] font-bold text-black/45;
+  }
+
+  .status-pill {
+    @apply inline-flex w-fit items-center rounded-full px-2.5 py-1 text-[10px] font-bold;
+  }
+
+  .status-info {
+    @apply bg-[#EAF0FC] text-owblue;
+  }
+
+  .status-success {
+    @apply bg-[#E3F2EC] text-[#176B56];
+  }
+
+  .catalog-label {
+    @apply mb-1.5 text-[9px] font-bold uppercase tracking-[0.11em] text-black/35;
+  }
+}
+
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  border: 2px solid rgba(23, 26, 31, 0.18);
+  border-top-color: #213a8f;
+  border-radius: 999px;
+  animation: ow-spin 0.75s linear infinite;
+}
+
+.spinner-light {
+  border-color: rgba(255, 255, 255, 0.28);
+  border-top-color: #fff;
+}
+
+@keyframes ow-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.leaflet-container {
+  background: #e9e9e4;
+  color: var(--ink);
+  font-family: inherit;
+}
+
+.leaflet-control-attribution {
+  font-size: 9px !important;
+}
+
+.leaflet-tooltip {
+  border: 0 !important;
+  border-radius: 4px !important;
+  box-shadow: 0 4px 18px rgba(17, 24, 39, 0.14) !important;
+  color: var(--ink) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  padding: 6px 8px !important;
+}
+
+.ow-map-popup {
+  min-width: 190px;
+}
+
+.ow-map-popup > strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.ow-map-popup > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 3px 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.07);
+  font-size: 10px;
+}
+
+.ow-map-popup > div span {
+  color: rgba(23, 26, 31, 0.55);
+  text-transform: capitalize;
+}
+
+.ow-map-popup > div b {
+  max-width: 145px;
+  overflow: hidden;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

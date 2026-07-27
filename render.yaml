@@ -1,0 +1,62 @@
+services:
+  - type: web
+    name: ow-geospatial-api
+    runtime: docker
+    plan: free
+    region: virginia
+    rootDir: apps/api
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: OWGEO_ENVIRONMENT
+        value: production
+      - key: OWGEO_DATA_DIR
+        value: /app/data
+      - key: OWGEO_DATABASE_URL
+        value: sqlite:////app/data/ow_geospatial.db
+      - key: OWGEO_MAX_UPLOAD_MB
+        value: "50"
+      - key: OWGEO_OSM_ENABLED
+        value: "true"
+      - key: OWGEO_OVERPASS_URL
+        value: https://overpass-api.de/api/interpreter
+      - key: OWGEO_OSM_TIMEOUT_SECONDS
+        value: "8"
+      - key: OWGEO_OSM_CACHE_DIR
+        value: /app/data/cache/osm
+      - key: OWGEO_PUBLIC_DATA_CACHE_DIR
+        value: /app/data/cache/public
+      - key: OWGEO_EXTERNAL_TIMEOUT_SECONDS
+        value: "12"
+      - key: OWGEO_PROXY_TOKEN
+        generateValue: true
+      - key: OWGEO_CENSUS_API_KEY
+        sync: false
+      - key: OWGEO_BEA_API_KEY
+        sync: false
+      - key: OWGEO_HUD_USPS_TOKEN
+        sync: false
+      - key: OWGEO_ORS_API_KEY
+        sync: false
+
+  - type: web
+    name: ow-geospatial
+    runtime: docker
+    plan: free
+    region: virginia
+    rootDir: apps/web
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    envVars:
+      - key: OWGEO_API_UPSTREAM_URL
+        fromService:
+          name: ow-geospatial-api
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: OWGEO_PROXY_TOKEN
+        fromService:
+          name: ow-geospatial-api
+          type: web
+          envVarKey: OWGEO_PROXY_TOKEN

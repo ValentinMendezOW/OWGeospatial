@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="owgeo-title owgeo-desc">
+  <title id="owgeo-title">OW GeoSpatial mark</title>
+  <desc id="owgeo-desc">Three spatial layers aligned around a focused coordinate.</desc>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+    <path stroke="#213A8F" d="M7 18 32 6l25 12-25 12L7 18Z"/>
+    <path stroke="#171A1F" d="m7 30 25 12 25-12"/>
+    <path stroke="#E5253E" d="m7 42 25 12 25-12"/>
+    <circle cx="32" cy="18" r="6" stroke="#E5253E"/>
+  </g>
+  <circle cx="32" cy="18" r="2" fill="#171A1F"/>
+</svg>

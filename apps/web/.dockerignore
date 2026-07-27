@@ -1,0 +1,8 @@
+.next
+node_modules
+npm-*.log
+dev-server.*
+test-results
+playwright-report
+.env*
+!.env.example

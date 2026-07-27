@@ -1,0 +1,38 @@
+services:
+  api:
+    build: ./apps/api
+    environment:
+      OWGEO_DATA_DIR: ${OWGEO_DATA_DIR:-/app/data}
+      OWGEO_DATABASE_URL: ${OWGEO_DATABASE_URL:-sqlite:////app/data/ow_geospatial.db}
+      OWGEO_MAX_UPLOAD_MB: ${OWGEO_MAX_UPLOAD_MB:-50}
+      OWGEO_CORS_ORIGINS: ${OWGEO_CORS_ORIGINS:-http://localhost:3000}
+      OWGEO_OSM_ENABLED: ${OWGEO_OSM_ENABLED:-false}
+      OWGEO_OVERPASS_URL: ${OWGEO_OVERPASS_URL:-https://overpass-api.de/api/interpreter}
+      OWGEO_OSM_TIMEOUT_SECONDS: ${OWGEO_OSM_TIMEOUT_SECONDS:-8}
+      OWGEO_OSM_CACHE_DIR: ${OWGEO_OSM_CACHE_DIR:-/app/data/cache/osm}
+      OWGEO_CENSUS_API_KEY: ${OWGEO_CENSUS_API_KEY:-}
+      OWGEO_BEA_API_KEY: ${OWGEO_BEA_API_KEY:-}
+      OWGEO_HUD_USPS_TOKEN: ${OWGEO_HUD_USPS_TOKEN:-}
+      OWGEO_ORS_API_KEY: ${OWGEO_ORS_API_KEY:-}
+      OWGEO_PUBLIC_DATA_CACHE_DIR: ${OWGEO_PUBLIC_DATA_CACHE_DIR:-/app/data/cache/public}
+      OWGEO_EXTERNAL_TIMEOUT_SECONDS: ${OWGEO_EXTERNAL_TIMEOUT_SECONDS:-12}
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  web:
+    build:
+      context: ./apps/web
+    environment:
+      OWGEO_API_UPSTREAM_URL: ${OWGEO_API_UPSTREAM_URL:-http://api:8000/api}
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
