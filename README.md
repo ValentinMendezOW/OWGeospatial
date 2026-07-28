@@ -16,8 +16,8 @@ No paid API, cloud account, proprietary GIS platform, or LLM is required.
 - `/` introduces the internal capability, its consulting workflow, six project
   applications, priority-market data coverage, selected experience, and
   analytical guardrails.
-- `/data-catalog` lists 134 direct official source links across 22 priority
-  geographies, with coverage, access requirements, and use caveats.
+- `/data-catalog` lists 162 direct source links across 22 priority geographies,
+  with official, global and commercial options clearly labeled.
 - `/workbench` opens the upload-to-evidence workflow and bundled live demo.
 
 ## ChatGPT Enterprise data advisor
@@ -51,7 +51,7 @@ source references.
    findings, sortable evidence tables, full methodology, and a ZIP download.
 
 The UI uses business language throughout and labels the cannibalization result
-as a directional screening proxy—not a sales forecast.
+as a directional screening proxy, not a sales forecast.
 
 ## Repository
 

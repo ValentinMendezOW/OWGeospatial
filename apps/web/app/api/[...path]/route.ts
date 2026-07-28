@@ -35,7 +35,12 @@ async function proxy(request: NextRequest, context: RouteContext): Promise<Respo
       cache: "no-store",
     });
     const responseHeaders = new Headers(response.headers);
-    for (const name of ["connection", "content-encoding", "transfer-encoding"]) {
+    for (const name of [
+      "connection",
+      "content-encoding",
+      "content-length",
+      "transfer-encoding",
+    ]) {
       responseHeaders.delete(name);
     }
     return new Response(response.body, {

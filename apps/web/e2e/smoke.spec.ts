@@ -41,7 +41,7 @@ test("searches the country data catalog", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: "Public data by country and geography." }),
   ).toBeVisible();
-  await expect(page.getByText("134", { exact: true })).toBeVisible();
+  await expect(page.getByText("162", { exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "United States" })).toBeVisible();
 
   await page.getByRole("searchbox", { name: "Search data sources" }).fill("DENUE");

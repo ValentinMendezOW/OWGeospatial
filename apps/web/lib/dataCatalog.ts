@@ -48,8 +48,8 @@ const americasCatalog: DataCatalogGeography[] = [
         need: "Population, housing, income, business",
         sources: [
           {
-            label: "Census Data API",
-            url: "https://www.census.gov/data/developers/guidance/api-user-guide.html",
+            label: "US Census Bureau API datasets",
+            url: "https://www.census.gov/data/developers/data-sets.html",
           },
         ],
         usefulData:
@@ -57,6 +57,39 @@ const americasCatalog: DataCatalogGeography[] = [
         access: "REST; key required above the documented daily threshold",
         guardrail:
           "Match table year to geography vintage. ACS is an estimate with margins of error.",
+      },
+      {
+        need: "Modeled population surface",
+        sources: [
+          {
+            label: "WorldPop United States population",
+            url: "https://hub.worldpop.org/geodata/summary?id=6545",
+          },
+        ],
+        usefulData:
+          "2020 modeled population counts at 3 arc-second resolution, about 100 meters at the equator, in GeoTIFF",
+        access: "Direct download; CC BY 4.0 with attribution",
+        guardrail:
+          "A modeled redistribution, not an official Census count. Preserve the product year and method.",
+      },
+      {
+        need: "Commercial demographics and enrichment",
+        sources: [
+          {
+            label: "Esri Demographics for the United States",
+            url: "https://doc.arcgis.com/en/esri-demographics/latest/esri-demographics/united-states.htm",
+          },
+          {
+            label: "ArcGIS GeoEnrichment Service",
+            url: "https://developers.arcgis.com/rest/geoenrichment/",
+          },
+        ],
+        usefulData:
+          "Current-year estimates, projections, consumer indicators, POIs and demographic attributes for points, polygons and standard geographies",
+        access:
+          "Paid ArcGIS account and service credits; country documentation is public",
+        guardrail:
+          "Licensed commercial estimates. Confirm variable vintage, provider, location accuracy and redistribution rights.",
       },
       {
         need: "Boundaries and geographic codes",
@@ -71,6 +104,21 @@ const americasCatalog: DataCatalogGeography[] = [
         access: "Bulk SHP or GPKG and map services; no key",
         guardrail:
           "ZCTAs are statistical approximations, not USPS ZIP delivery areas.",
+      },
+      {
+        need: "ZIP code crosswalks",
+        sources: [
+          {
+            label: "HUD-USPS ZIP Code Crosswalk",
+            url: "https://www.huduser.gov/portal/datasets/usps_crosswalk.html",
+          },
+        ],
+        usefulData:
+          "Quarterly allocation ratios between USPS ZIP codes and tracts, counties, CBSAs and other geographies",
+        access:
+          "File downloads and REST API; account and token required for the API",
+        guardrail:
+          "ZIP codes are delivery geographies, not polygons. Use the correct ratio direction and record the quarter.",
       },
       {
         need: "Address geocoding",
@@ -91,7 +139,7 @@ const americasCatalog: DataCatalogGeography[] = [
         sources: [
           {
             label: "BEA API",
-            url: "https://apps.bea.gov/api/_pdf/bea_web_service_api_user_guide.pdf",
+            url: "https://apps.bea.gov/API/signup/index.cfm",
           },
         ],
         usefulData:
@@ -100,18 +148,93 @@ const americasCatalog: DataCatalogGeography[] = [
         guardrail: "Preserve line code, unit, year and revision status.",
       },
       {
+        need: "Bank branches and deposits",
+        sources: [
+          {
+            label: "FDIC BankFind Suite API",
+            url: "https://api.fdic.gov/banks/docs",
+          },
+        ],
+        usefulData:
+          "Institutions, branch locations, Summary of Deposits, structure history and financial records",
+        access: "REST JSON or CSV and bulk; no key currently required",
+        guardrail:
+          "Use regulatory reporting definitions. Track branch status, reporting date and Summary of Deposits year.",
+      },
+      {
+        need: "Mortgage lending",
+        sources: [
+          {
+            label: "FFIEC HMDA Data Browser",
+            url: "https://ffiec.cfpb.gov/data-browser/",
+          },
+        ],
+        usefulData:
+          "Public mortgage applications, originations, denials, loan attributes, lenders and borrower characteristics by reported geography",
+        access: "Browser, CSV downloads and API; no account for public data",
+        guardrail:
+          "Public records protect applicant privacy and do not cover every mortgage. Preserve reporting year and action definitions.",
+      },
+      {
         need: "Labor and prices",
         sources: [
           {
             label: "BLS Public Data API",
             url: "https://www.bls.gov/developers/home.htm",
           },
+          {
+            label: "BLS Local Area Unemployment Statistics",
+            url: "https://www.bls.gov/lau/",
+          },
         ],
         usefulData:
-          "Employment, unemployment, wages, CPI and projections; geography varies by series",
-        access: "REST; limited no-key v1, registered v2",
+          "Employment, unemployment, labor force, wages, CPI and projections; local geography varies by series",
+        access:
+          "REST and downloads; limited no-key API v1, registered v2",
         guardrail:
-          "Series geography and cadence vary. Retain the series ID.",
+          "Series geography, seasonal treatment and cadence vary. Retain the series ID and revision status.",
+      },
+      {
+        need: "Workplace and commuting flows",
+        sources: [
+          {
+            label: "LEHD Origin-Destination Employment Statistics",
+            url: "https://lehd.ces.census.gov/data/",
+          },
+        ],
+        usefulData:
+          "Origin-destination flows plus residence and workplace characteristics at census-block detail",
+        access: "State-based public downloads and OnTheMap; no key",
+        guardrail:
+          "Tabulated and modeled administrative data are subject to imputation and nonsampling error. Match the LODES version to Census block vintage.",
+      },
+      {
+        need: "Business establishments by industry",
+        sources: [
+          {
+            label: "County Business Patterns API",
+            url: "https://www.census.gov/data/developers/data-sets/cbp-zbp/cbp-api.html",
+          },
+        ],
+        usefulData:
+          "Establishments, employment and payroll by industry at county, ZIP Code Business Patterns and other published levels",
+        access: "REST API and downloads; key above documented thresholds",
+        guardrail:
+          "Disclosure protections and industry classifications vary by year. ZBP uses ZIP codes, not ZCTAs.",
+      },
+      {
+        need: "Housing market values",
+        sources: [
+          {
+            label: "Zillow Home Value Index",
+            url: "https://www.zillow.com/research/data/",
+          },
+        ],
+        usefulData:
+          "Modeled home-value and market-change time series for national, state, metro, county, city and ZIP-level products where available",
+        access: "Public CSV downloads; no API key",
+        guardrail:
+          "ZHVI is a modeled index of typical values, not transaction or appraisal data. Check geography availability, methodology and Zillow terms.",
       },
       {
         need: "Flood risk",
@@ -140,6 +263,21 @@ const americasCatalog: DataCatalogGeography[] = [
         access: "REST; token and quotas",
         guardrail:
           "Near-real-time and historical products have different QA status.",
+      },
+      {
+        need: "Broadband availability",
+        sources: [
+          {
+            label: "FCC National Broadband Map",
+            url: "https://broadbandmap.fcc.gov/",
+          },
+        ],
+        usefulData:
+          "Provider-reported fixed broadband availability by serviceable location and mobile coverage by technology and speed",
+        access:
+          "Interactive map, CSV and GIS downloads, and documented public data routes",
+        guardrail:
+          "Availability is provider-reported and challenge-adjusted, not observed adoption or performance. Record the as-of date.",
       },
       {
         need: "Health",
@@ -174,10 +312,50 @@ const americasCatalog: DataCatalogGeography[] = [
             label: "BTS National Transportation Atlas Database",
             url: "https://www.bts.gov/ntad",
           },
+          {
+            label: "FHWA Highway Performance Monitoring System",
+            url: "https://www.fhwa.dot.gov/policyinformation/hpms.cfm",
+          },
         ],
-        usefulData: "Networks, terminals, facilities and corridors",
-        access: "Bulk geodatabases and services",
-        guardrail: "Layer owners and vintages differ.",
+        usefulData:
+          "Networks, terminals, facilities, corridors, and highway extent, condition, performance and use",
+        access: "Bulk geodatabases, services and public releases",
+        guardrail:
+          "Layer owners and vintages differ. HPMS mixes universe and sample data.",
+      },
+      {
+        need: "Places and competitor locations",
+        sources: [
+          {
+            label: "Google Places API",
+            url: "https://developers.google.com/maps/documentation/places/web-service/overview",
+          },
+        ],
+        usefulData:
+          "Searchable establishments and POIs with place IDs, coordinates, categories, contact details, hours and selected attributes",
+        access:
+          "Paid Google Maps Platform service; billing and API key or OAuth token required",
+        guardrail:
+          "Review storage, display, attribution and redistribution restrictions before using results in a client dataset.",
+      },
+      {
+        need: "Routing and travel-time matrices",
+        sources: [
+          {
+            label: "OSRM API",
+            url: "https://project-osrm.org/docs/v5.5.1/api/",
+          },
+          {
+            label: "OpenRouteService API",
+            url: "https://openrouteservice.org/dev/",
+          },
+        ],
+        usefulData:
+          "Routes, nearest-road matches, travel-time matrices, isochrones and network snapping, depending on the engine",
+        access:
+          "OSRM is open source and self-hostable; OpenRouteService requires a key and enforces plan limits",
+        guardrail:
+          "Public endpoints are not production SLAs. Validate network vintage, travel profile, quotas and attribution.",
       },
       {
         need: "Soil and crops",
@@ -219,18 +397,85 @@ const americasCatalog: DataCatalogGeography[] = [
           "Geo-statistical limits do not establish legal political boundaries.",
       },
       {
-        need: "Socioeconomic indicators",
+        need: "Official population and economy",
         sources: [
+          {
+            label: "INEGI",
+            url: "https://www.inegi.org.mx/",
+          },
           {
             label: "INEGI Indicators API",
             url: "https://www.inegi.org.mx/servicios/api_indicadores.html",
           },
         ],
         usefulData:
-          "Population, economy and sector indicators across supported geographies",
-        access: "JSON or XML; registered token",
+          "Population, household income and expenditure, GDP, economic activity and sector indicators across supported geographies",
+        access:
+          "Portal downloads plus JSON or XML API; registered token for the API",
         guardrail:
-          "Retain indicator ID, unit, period and geography code.",
+          "Retain dataset or indicator ID, unit, period, geography code and boundary vintage.",
+      },
+      {
+        need: "Marginality and social disadvantage",
+        sources: [
+          {
+            label: "CONAPO Marginality Indices 2020",
+            url: "https://www.gob.mx/conapo/documentos/indices-de-marginacion-2020-284372",
+          },
+        ],
+        usefulData:
+          "2020 marginality indices and component indicators for states, municipalities, localities and urban AGEBs where published",
+        access: "Public portal and downloadable collection; no API documented",
+        guardrail:
+          "An index for area-level screening, not a household score. Keep geography level, methodology and 2020 vintage visible.",
+      },
+      {
+        need: "Modeled population surface",
+        sources: [
+          {
+            label: "WorldPop Mexico population",
+            url: "https://hub.worldpop.org/geodata/summary?id=50018",
+          },
+        ],
+        usefulData:
+          "2020 modeled population counts at 3 arc-second resolution, about 100 meters at the equator, in GeoTIFF",
+        access: "Direct download; CC BY 4.0 with attribution",
+        guardrail:
+          "A modeled redistribution adjusted to a UN population estimate, not an official INEGI count. Preserve the product year and method.",
+      },
+      {
+        need: "Commercial demographics and enrichment",
+        sources: [
+          {
+            label: "Esri Demographics for Mexico",
+            url: "https://doc.arcgis.com/en/esri-demographics/latest/esri-demographics/mexico.htm",
+          },
+          {
+            label: "ArcGIS GeoEnrichment Service",
+            url: "https://developers.arcgis.com/rest/geoenrichment/",
+          },
+        ],
+        usefulData:
+          "Demographic estimates, household attributes, purchasing power, consumer spending, POIs and enrichment for points, polygons and standard geographies",
+        access:
+          "Paid ArcGIS account and service credits; country documentation is public",
+        guardrail:
+          "Licensed commercial estimates with mixed source vintages. Confirm variable provider, geography, release date and redistribution rights.",
+      },
+      {
+        need: "Household socioeconomic classification",
+        sources: [
+          {
+            label: "AMAI Niveles Socioeconómicos",
+            url: "https://www.amai.org/NSE/",
+          },
+        ],
+        usefulData:
+          "AMAI methodology, rules and estimates for classifying Mexican households into seven socioeconomic levels",
+        access:
+          "Public methodology and published estimates; no geospatial API documented",
+        guardrail:
+          "A household classification model, not observed neighborhood income or a ready-made point dataset. Confirm the applicable rule and usage rights.",
       },
       {
         need: "Establishments and POIs",
@@ -239,12 +484,31 @@ const americasCatalog: DataCatalogGeography[] = [
             label: "INEGI DENUE API",
             url: "https://www.inegi.org.mx/servicios/api_denue.html",
           },
+          {
+            label: "INEGI DENUE map and downloads",
+            url: "https://www.inegi.org.mx/app/mapa/denue/default.aspx",
+          },
         ],
         usefulData:
           "Millions of establishments with activity, size, address and coordinates",
-        access: "REST JSON and bulk; token",
+        access: "Interactive map, bulk downloads and REST JSON; API token",
         guardrail:
           "Edition-based. Points are establishments, not parcels.",
+      },
+      {
+        need: "Places and competitor locations",
+        sources: [
+          {
+            label: "Google Places API",
+            url: "https://developers.google.com/maps/documentation/places/web-service/overview",
+          },
+        ],
+        usefulData:
+          "Searchable establishments and POIs with place IDs, coordinates, categories, contact details, hours and selected attributes",
+        access:
+          "Paid Google Maps Platform service; billing and API key or OAuth token required",
+        guardrail:
+          "Review storage, display, attribution and redistribution restrictions before using results in a client dataset.",
       },
       {
         need: "Roads and routing",
@@ -259,6 +523,25 @@ const americasCatalog: DataCatalogGeography[] = [
         access: "SHP, tables and routing services",
         guardrail:
           "Record the annual network vintage and route-service date.",
+      },
+      {
+        need: "Routing and travel-time matrices",
+        sources: [
+          {
+            label: "OSRM API",
+            url: "https://project-osrm.org/docs/v5.5.1/api/",
+          },
+          {
+            label: "OpenRouteService API",
+            url: "https://openrouteservice.org/dev/",
+          },
+        ],
+        usefulData:
+          "Routes, nearest-road matches, travel-time matrices, isochrones and network snapping, depending on the engine",
+        access:
+          "OSRM is open source and self-hostable; OpenRouteService requires a key and enforces plan limits",
+        guardrail:
+          "Public endpoints are not production SLAs. Validate network vintage, travel profile, quotas and attribution.",
       },
       {
         need: "Hazards",
@@ -301,6 +584,50 @@ const americasCatalog: DataCatalogGeography[] = [
         access: "API and CSV or JSON",
         guardrail:
           "Prefer the underlying owner for production reuse. Portal terms are restrictive or ambiguous.",
+      },
+      {
+        need: "Digital adoption",
+        sources: [
+          {
+            label: "INEGI ENDUTIH 2024",
+            url: "https://www.inegi.org.mx/programas/endutih/2024/",
+          },
+        ],
+        usefulData:
+          "Household and individual internet access, device ownership and digital-use indicators at published survey estimation domains",
+        access: "Public tables, downloads and microdata; no uniform API",
+        guardrail:
+          "Survey estimates are not address or block-level observations. Apply weights, precision measures and published estimation domains.",
+      },
+      {
+        need: "Banking portfolios and distribution",
+        sources: [
+          {
+            label: "CNBV Portafolio de Información",
+            url: "https://portafolioinfo.cnbv.gob.mx/Paginas/Inicio.aspx",
+          },
+        ],
+        usefulData:
+          "Credit portfolios, deposits, financial statements, branches, correspondents and regulated-entity metrics; geography varies by module",
+        access:
+          "Interactive queries plus Excel and CSV downloads for supported modules",
+        guardrail:
+          "Definitions, institution coverage, confidentiality treatment and geographic detail vary. Preserve reporting period and regulatory perimeter.",
+      },
+      {
+        need: "Industrial development policy",
+        sources: [
+          {
+            label: "Plan México development hubs",
+            url: "https://www.planmexico.gob.mx/polos",
+          },
+        ],
+        usefulData:
+          "PODECOBI development hubs, stated sector priorities and infrastructure or investment context",
+        access:
+          "Public web portal; machine-readable boundaries or API are not documented",
+        guardrail:
+          "Verify each hub's current legal instrument, exact boundary, incentives and implementation status before investment decisions.",
       },
       {
         need: "Social-property land",
