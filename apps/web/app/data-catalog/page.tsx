@@ -66,6 +66,9 @@ export default function DataCatalogPage() {
             <Link href="/" className="btn-quiet hidden sm:inline-flex">
               Overview
             </Link>
+            <Link href="/analysis-library" className="btn-quiet hidden md:inline-flex">
+              Analysis library
+            </Link>
             <Link href="/workbench" className="btn-primary">
               Open workbench
             </Link>

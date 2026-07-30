@@ -24,6 +24,9 @@ test("introduces the platform and opens the OW GeoSpatial workbench", async ({ p
   await expect(page.getByText("One-day competitor scan")).toBeVisible();
   await expect(page.getByText("Branch growth visualizer")).toBeVisible();
   await expect(page.getByText("Asset", { exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Browse analysis library" }),
+  ).toHaveAttribute("href", "/analysis-library");
 
   await page.getByRole("link", { name: "Open workbench" }).first().click();
   await expect(page).toHaveURL(/\/workbench$/);
@@ -48,4 +51,52 @@ test("searches the country data catalog", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Mexico" })).toBeVisible();
   await expect(page.getByRole("link", { name: /INEGI DENUE API/ })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Canada" })).toHaveCount(0);
+});
+
+test("searches and filters the analysis library", async ({ page }) => {
+  await page.goto("/analysis-library");
+
+  await expect(page).toHaveURL(/\/analysis-library$/);
+  await expect(
+    page.getByRole("heading", { name: "Know what to run and why." }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("img", {
+      name: "White-space identification illustrative output",
+    }).first(),
+  ).toBeVisible();
+
+  const search = page.getByRole("searchbox", { name: "Search analyses" });
+  await search.fill("UAE");
+  await expect(
+    page.getByRole("heading", { name: "Competitor proximity and density" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Network coverage", exact: true }),
+  ).toHaveCount(0);
+
+  await search.clear();
+  const networkFilter = page.getByRole("button", { name: "Network optimization" });
+  await networkFilter.click();
+  await expect(networkFilter).toHaveAttribute("aria-pressed", "true");
+  await expect(
+    page.getByRole("heading", { name: "Catchment overlap", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Network coverage", exact: true }),
+  ).toHaveCount(0);
+
+  await search.fill("zzzzqvx");
+  await expect(
+    page.getByRole("heading", { name: "No matching analysis" }),
+  ).toBeVisible();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/analysis-library");
+  await expect(
+    page.getByRole("heading", { name: "Know what to run and why." }),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+  ).toBe(true);
 });

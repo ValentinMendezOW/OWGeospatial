@@ -904,6 +904,9 @@ export default function Workbench() {
           <Link href="/" className="btn-quiet hidden sm:inline-flex">
             Overview
           </Link>
+          <Link href="/analysis-library" className="btn-quiet hidden lg:inline-flex">
+            Analysis library
+          </Link>
           <Link href="/data-catalog" className="btn-quiet hidden md:inline-flex">
             Data catalog
           </Link>

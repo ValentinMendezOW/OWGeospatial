@@ -160,6 +160,9 @@ export default function Home() {
           <a className="transition hover:text-black" href="#how-it-helps">
             Applications
           </a>
+          <Link className="transition hover:text-black" href="/analysis-library">
+            Analysis library
+          </Link>
           <Link className="transition hover:text-black" href="/data-catalog">
             Data catalog
           </Link>
@@ -195,8 +198,11 @@ export default function Home() {
                 Open analysis workbench
                 <span aria-hidden="true">→</span>
               </Link>
-              <Link href="/data-catalog" className="btn-secondary min-h-12 px-6 text-sm">
-                Browse data catalog
+              <Link href="/analysis-library" className="btn-secondary min-h-12 px-6 text-sm">
+                Browse analysis library
+              </Link>
+              <Link href="/data-catalog" className="btn-quiet min-h-12 px-4 text-sm">
+                Data catalog
               </Link>
             </div>
             <dl className="mt-12 grid max-w-2xl grid-cols-3 border-y border-black/10 py-5">

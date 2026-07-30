@@ -16,6 +16,8 @@ No paid API, cloud account, proprietary GIS platform, or LLM is required.
 - `/` introduces the internal capability, its consulting workflow, six project
   applications, priority-market data coverage, selected experience, and
   analytical guardrails.
+- `/analysis-library` explains 15 repeatable analyses with decision questions,
+  definitions, required inputs, outputs, examples, limitations, and visual aids.
 - `/data-catalog` lists 162 direct source links across 22 priority geographies,
   with official, global and commercial options clearly labeled.
 - `/workbench` opens the upload-to-evidence workflow and bundled live demo.
