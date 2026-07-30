@@ -18,6 +18,7 @@ export type AnalysisVisual =
   | "coverage"
   | "access"
   | "overlap"
+  | "cannibalization"
   | "whitespace"
   | "ranking"
   | "consolidation"
@@ -112,7 +113,7 @@ export const analysisLibrary: AnalysisMethod[] = [
     title: "Cannibalization screening",
     category: "Network optimization",
     availability: "Ready in workbench",
-    visual: "overlap",
+    visual: "cannibalization",
     visualLabel: "Transfer risk",
     plainEnglish:
       "Estimate where a new or nearby location may shift demand rather than create growth.",

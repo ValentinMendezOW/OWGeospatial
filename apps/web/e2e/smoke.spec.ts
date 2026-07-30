@@ -23,7 +23,11 @@ test("introduces the platform and opens the OW GeoSpatial workbench", async ({ p
   await expect(page.getByText("Phased network reopening")).toBeVisible();
   await expect(page.getByText("One-day competitor scan")).toBeVisible();
   await expect(page.getByText("Branch growth visualizer")).toBeVisible();
+  await expect(page.getByText("Real estate portfolio divestment")).toBeVisible();
   await expect(page.getByText("Asset", { exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Data catalog", exact: true }).last(),
+  ).toHaveClass(/border-owblue/);
   await expect(
     page.getByRole("link", { name: "Browse analysis library" }),
   ).toHaveAttribute("href", "/analysis-library");
@@ -81,6 +85,10 @@ test("searches and filters the analysis library", async ({ page }) => {
   await expect(networkFilter).toHaveAttribute("aria-pressed", "true");
   await expect(
     page.getByRole("heading", { name: "Catchment overlap", exact: true }),
+  ).toBeVisible();
+  await expect(page.locator('svg[data-visual-kind="overlap"]')).toBeVisible();
+  await expect(
+    page.locator('svg[data-visual-kind="cannibalization"]'),
   ).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "Network coverage", exact: true }),

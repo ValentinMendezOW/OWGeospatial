@@ -122,9 +122,52 @@ function AnalysisVisual({
             <text x="203" y="116" fill="#171A1F" fontSize="10" fontWeight="700">
               38%
             </text>
-            <text x="183" y="198" fill="#171A1F" fillOpacity="0.48" fontSize="9" fontWeight="700">
-              SHARED DEMAND
+            <text x="190" y="198" fill="#171A1F" fillOpacity="0.48" fontSize="9" fontWeight="700">
+              SHARED AREA
             </text>
+          </>
+        );
+      case "cannibalization":
+        return (
+          <>
+            <g fill="none" stroke="white" strokeWidth="9">
+              <path d="M-20 183C95 139 183 147 278 89S411 47 500 54" />
+              <path d="M92-15C105 67 162 110 146 235" />
+            </g>
+            <g fill="#213A8F" fillOpacity="0.08" stroke="#213A8F" strokeWidth="2">
+              <circle cx="121" cy="70" r="42" />
+              <circle cx="137" cy="164" r="38" />
+            </g>
+            <circle
+              cx="342"
+              cy="111"
+              r="55"
+              fill="#E5253E"
+              fillOpacity="0.08"
+              stroke="#E5253E"
+              strokeDasharray="6 5"
+              strokeWidth="3"
+            />
+            <path d="M334 106L130 72" stroke="#E5253E" strokeWidth="3" />
+            <path d="M334 117L145 160" stroke="#213A8F" strokeWidth="2" />
+            <g fill="#171A1F" stroke="white" strokeWidth="4">
+              <circle cx="121" cy="70" r="8" />
+              <circle cx="137" cy="164" r="8" />
+            </g>
+            <circle cx="342" cy="111" r="10" fill="#E5253E" stroke="white" strokeWidth="4" />
+            <g fontSize="9" fontWeight="700">
+              <rect x="205" y="55" width="62" height="25" fill="white" stroke="#E5253E" />
+              <text x="216" y="71" fill="#E5253E">
+                HIGH 72
+              </text>
+              <rect x="205" y="139" width="62" height="25" fill="white" stroke="#213A8F" />
+              <text x="218" y="155" fill="#213A8F">
+                MED 44
+              </text>
+              <text x="306" y="190" fill="#E5253E">
+                CANDIDATE
+              </text>
+            </g>
           </>
         );
       case "whitespace":
@@ -330,6 +373,7 @@ function AnalysisVisual({
       viewBox="0 0 480 220"
       role="img"
       aria-label={`${title} illustrative output`}
+      data-visual-kind={kind}
       className="block h-full w-full"
     >
       <rect width="480" height="220" fill="#F4F4F0" />

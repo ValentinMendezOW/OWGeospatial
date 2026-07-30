@@ -96,6 +96,13 @@ const caseStudies = [
   },
   {
     status: "Delivered",
+    sector: "Banking real estate",
+    title: "Real estate portfolio divestment",
+    description:
+      "Built a real-estate divestment strategy for a bank, estimating asset-level NPV and potential cash proceeds, grouping buildings into divestment portfolios and mapping them to support regional sequencing.",
+  },
+  {
+    status: "Delivered",
     sector: "Telecommunications",
     title: "Competitive footprint diligence",
     description:
@@ -201,7 +208,10 @@ export default function Home() {
               <Link href="/analysis-library" className="btn-secondary min-h-12 px-6 text-sm">
                 Browse analysis library
               </Link>
-              <Link href="/data-catalog" className="btn-quiet min-h-12 px-4 text-sm">
+              <Link
+                href="/data-catalog"
+                className="inline-flex min-h-12 items-center justify-center rounded-md border border-owblue bg-owblue px-5 text-sm font-semibold text-white transition hover:bg-[#182F7A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-owblue"
+              >
                 Data catalog
               </Link>
             </div>
@@ -499,7 +509,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="mt-10 grid gap-px overflow-hidden border border-black/10 bg-black/10 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-px overflow-hidden border border-black/10 bg-black/10 md:grid-cols-2 lg:grid-cols-3">
             {caseStudies.map((caseStudy, index) => (
               <article
                 key={caseStudy.title}
