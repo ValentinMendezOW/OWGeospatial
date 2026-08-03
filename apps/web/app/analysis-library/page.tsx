@@ -466,26 +466,34 @@ export default function AnalysisLibraryPage() {
                   Find supporting data
                 </Link>
               </div>
-              <dl className="mt-10 grid max-w-xl grid-cols-3 border-y border-black/10 py-5">
+              <dl className="mt-10 grid max-w-2xl grid-cols-3 border-y border-black/10 py-5">
                 <div className="border-r border-black/10 pr-4">
-                  <dt className="text-2xl font-semibold">{analysisLibrary.length}</dt>
-                  <dd className="mt-1 text-[9px] uppercase tracking-[0.12em] text-black/60">
-                    Analyses
+                  <dt className="text-3xl font-semibold tracking-[-0.04em]">
+                    {analysisLibrary.length}
+                  </dt>
+                  <dd className="mt-1 text-[9px] uppercase tracking-[0.12em] text-black/60 sm:text-[10px]">
+                    Methods in library
                   </dd>
                 </div>
                 <div className="border-r border-black/10 px-4">
-                  <dt className="text-2xl font-semibold">{analysisCategories.length}</dt>
-                  <dd className="mt-1 text-[9px] uppercase tracking-[0.12em] text-black/60">
-                    Decision groups
+                  <dt className="text-3xl font-semibold tracking-[-0.04em]">
+                    {analysisCategories.length}
+                  </dt>
+                  <dd className="mt-1 text-[9px] uppercase tracking-[0.12em] text-black/60 sm:text-[10px]">
+                    Decision categories
                   </dd>
                 </div>
                 <div className="pl-4">
-                  <dt className="text-2xl font-semibold">{readyCount}</dt>
-                  <dd className="mt-1 text-[9px] uppercase tracking-[0.12em] text-black/60">
-                    Ready now
+                  <dt className="text-3xl font-semibold tracking-[-0.04em]">{readyCount}</dt>
+                  <dd className="mt-1 text-[9px] uppercase tracking-[0.12em] text-black/60 sm:text-[10px]">
+                    Available in workbench
                   </dd>
                 </div>
               </dl>
+              <p className="mt-3 max-w-2xl text-[11px] leading-5 text-black/50">
+                The other {analysisLibrary.length - readyCount} methods are documented
+                playbooks that require supporting project or third-party data.
+              </p>
             </div>
 
             <div className="relative">
@@ -605,12 +613,12 @@ export default function AnalysisLibraryPage() {
               </p>
             </div>
           ) : (
-            <div className="grid items-start gap-5 lg:grid-cols-2">
+            <div className="grid items-stretch gap-5 lg:grid-cols-2">
               {visibleAnalyses.map((analysis, index) => (
                 <article
                   key={analysis.id}
                   id={analysis.id}
-                  className="scroll-mt-40 overflow-hidden rounded-xl border border-black/10 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.03)]"
+                  className="flex h-full scroll-mt-40 flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.03)]"
                 >
                   <div className="relative h-[210px] overflow-hidden border-b border-black/10">
                     <AnalysisVisual kind={analysis.visual} title={analysis.title} />
@@ -621,7 +629,7 @@ export default function AnalysisLibraryPage() {
                       {String(index + 1).padStart(2, "0")}
                     </span>
                   </div>
-                  <div className="p-6 sm:p-7">
+                  <div className="flex flex-1 flex-col p-6 sm:p-7">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <p className="text-[9px] font-bold uppercase tracking-[0.13em] text-owblue">
                         {analysis.category}
@@ -654,7 +662,7 @@ export default function AnalysisLibraryPage() {
                       </p>
                     </div>
 
-                    <details className="group mt-6 border-t border-black/10 pt-1">
+                    <details className="group mt-auto border-t border-black/10 pt-1">
                       <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 text-xs font-semibold text-owblue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-owblue">
                         Definition, example and requirements
                         <span

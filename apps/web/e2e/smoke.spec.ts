@@ -64,6 +64,9 @@ test("searches and filters the analysis library", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: "Know what to run and why." }),
   ).toBeVisible();
+  await expect(page.getByText("Methods in library", { exact: true })).toBeVisible();
+  await expect(page.getByText("Decision categories", { exact: true })).toBeVisible();
+  await expect(page.getByText("Available in workbench", { exact: true })).toBeVisible();
   await expect(
     page.getByRole("img", {
       name: "White-space identification illustrative output",
@@ -93,6 +96,18 @@ test("searches and filters the analysis library", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: "Network coverage", exact: true }),
   ).toHaveCount(0);
+
+  const overlapCard = page.locator("#catchment-overlap");
+  const cannibalizationCard = page.locator("#cannibalization-screening");
+  const [overlapBox, cannibalizationBox, overlapSummaryBox, cannibalizationSummaryBox] =
+    await Promise.all([
+      overlapCard.boundingBox(),
+      cannibalizationCard.boundingBox(),
+      overlapCard.locator("summary").boundingBox(),
+      cannibalizationCard.locator("summary").boundingBox(),
+    ]);
+  expect(overlapBox?.height).toBe(cannibalizationBox?.height);
+  expect(overlapSummaryBox?.y).toBe(cannibalizationSummaryBox?.y);
 
   await search.fill("zzzzqvx");
   await expect(
