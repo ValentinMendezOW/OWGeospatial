@@ -25,12 +25,21 @@ test("introduces the platform and opens the OW GeoSpatial workbench", async ({ p
   await expect(page.getByText("Branch growth visualizer")).toBeVisible();
   await expect(page.getByText("Real estate portfolio divestment")).toBeVisible();
   await expect(page.getByText("Asset", { exact: true })).toBeVisible();
-  await expect(
-    page.getByRole("link", { name: "Data catalog", exact: true }).last(),
-  ).toHaveClass(/border-owblue/);
-  await expect(
-    page.getByRole("link", { name: "Browse analysis library" }),
-  ).toHaveAttribute("href", "/analysis-library");
+  const hero = page.locator("main section").first();
+  const dataCatalog = hero.getByRole("link", { name: "Data catalog", exact: true });
+  const analysisLibrary = hero.getByRole("link", { name: "Analysis library", exact: true });
+  const workbench = hero.getByRole("link", { name: "Open analysis workbench" });
+  const [dataBox, analysisBox, workbenchBox] = await Promise.all([
+    dataCatalog.boundingBox(),
+    analysisLibrary.boundingBox(),
+    workbench.boundingBox(),
+  ]);
+  expect(dataBox?.y).toBe(analysisBox?.y);
+  expect(workbenchBox?.y).toBeGreaterThan((dataBox?.y ?? 0) + (dataBox?.height ?? 0));
+  await expect(dataCatalog).toHaveClass(/bg-owblue/);
+  await expect(analysisLibrary).toHaveClass(/bg-ink/);
+  await expect(workbench).toHaveClass(/bg-black\/\[0\.035\]/);
+  await expect(analysisLibrary).toHaveAttribute("href", "/analysis-library");
 
   await page.getByRole("link", { name: "Open workbench" }).first().click();
   await expect(page).toHaveURL(/\/workbench$/);

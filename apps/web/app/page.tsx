@@ -181,7 +181,10 @@ export default function Home() {
           <span className="hidden rounded-full border border-black/10 bg-white/70 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-black/45 sm:block">
             Oliver Wyman internal
           </span>
-          <Link href="/workbench" className="btn-primary">
+          <Link
+            href="/workbench"
+            className="inline-flex min-h-10 items-center gap-2 rounded-md border border-black/10 bg-white/60 px-4 text-xs font-semibold text-black/55 transition hover:border-black/20 hover:bg-white hover:text-black"
+          >
             Open workbench
             <span aria-hidden="true">→</span>
           </Link>
@@ -200,19 +203,27 @@ export default function Home() {
               Clean location data, test coverage and overlap, identify gaps, and
               package the result with methods and source lineage.
             </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link href="/workbench" className="btn-primary min-h-12 px-6 text-sm">
-                Open analysis workbench
-                <span aria-hidden="true">→</span>
-              </Link>
-              <Link href="/analysis-library" className="btn-secondary min-h-12 px-6 text-sm">
-                Browse analysis library
-              </Link>
+            <div className="mt-9 grid max-w-2xl gap-3 sm:grid-cols-2">
               <Link
                 href="/data-catalog"
-                className="inline-flex min-h-12 items-center justify-center rounded-md border border-owblue bg-owblue px-5 text-sm font-semibold text-white transition hover:bg-[#182F7A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-owblue"
+                className="inline-flex min-h-20 items-center justify-between rounded-md border border-owblue bg-owblue px-6 text-base font-semibold text-white transition hover:bg-[#182F7A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-owblue"
               >
                 Data catalog
+                <span aria-hidden="true">→</span>
+              </Link>
+              <Link
+                href="/analysis-library"
+                className="inline-flex min-h-20 items-center justify-between rounded-md border border-ink bg-ink px-6 text-base font-semibold text-white transition hover:bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              >
+                Analysis library
+                <span aria-hidden="true">→</span>
+              </Link>
+              <Link
+                href="/workbench"
+                className="inline-flex min-h-12 items-center justify-between rounded-md border border-black/10 bg-black/[0.035] px-6 text-sm font-semibold text-black/55 transition hover:border-black/20 hover:bg-black/[0.06] hover:text-black sm:col-span-2"
+              >
+                Open analysis workbench
+                <span aria-hidden="true">→</span>
               </Link>
             </div>
             <dl className="mt-12 grid max-w-2xl grid-cols-3 border-y border-black/10 py-5">
