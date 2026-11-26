@@ -15,12 +15,12 @@ const categoryFilters = ["All", ...analysisCategories] as const;
 
 function availabilityClass(availability: AnalysisAvailability): string {
   if (availability === "Ready in workbench") {
-    return "border-owblue/25 bg-owblue/[0.06] text-owblue";
+    return "border-primary/25 bg-primary/[0.06] text-primary";
   }
   if (availability === "Ready with supporting data") {
     return "border-black/15 bg-white text-black/70";
   }
-  return "border-owred/25 bg-owred/[0.06] text-owred";
+  return "border-accent/25 bg-accent/[0.06] text-accent";
 }
 
 function AnalysisVisual({
@@ -421,11 +421,11 @@ export default function AnalysisLibraryPage() {
       <div className="h-1 bg-[linear-gradient(90deg,#E5253E_0_22%,#213A8F_22%_66%,#171A1F_66%)]" />
       <header className="border-b border-black/10 bg-white">
         <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-6 lg:px-10">
-          <Link href="/" className="flex items-center gap-4" aria-label="OW GeoSpatial home">
-            <img src="/ow-geospatial-mark.svg" alt="" className="h-9 w-9" />
+          <Link href="/" className="flex items-center gap-4" aria-label="GeoSpatial Capabilities home">
+            <img src="/geospatial-mark.svg" alt="" className="h-9 w-9" />
             <span className="h-7 w-px bg-black/15" />
             <span>
-              <span className="block text-sm font-semibold tracking-tight">OW GeoSpatial</span>
+              <span className="block text-sm font-semibold tracking-tight">GeoSpatial Capabilities</span>
               <span className="block text-[9px] uppercase tracking-[0.16em] text-black/60">
                 Analysis library
               </span>
@@ -497,7 +497,7 @@ export default function AnalysisLibraryPage() {
             </div>
 
             <div className="relative">
-              <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full border-[32px] border-owblue/[0.04]" />
+              <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full border-[32px] border-primary/[0.04]" />
               <div className="relative overflow-hidden rounded-2xl border border-black/10 bg-[#F4F4F0] shadow-[0_24px_70px_rgba(23,26,31,0.12)]">
                 <div className="flex items-center justify-between border-b border-black/10 bg-white px-5 py-4 sm:px-6">
                   <div>
@@ -506,7 +506,7 @@ export default function AnalysisLibraryPage() {
                       Illustrative method output
                     </p>
                   </div>
-                  <span className="border border-owblue/25 bg-owblue/[0.06] px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.08em] text-owblue">
+                  <span className="border border-primary/25 bg-primary/[0.06] px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.08em] text-primary">
                     Ready now
                   </span>
                 </div>
@@ -523,7 +523,7 @@ export default function AnalysisLibraryPage() {
                       key={label}
                       className={`px-4 py-4 sm:px-5 ${index < 2 ? "border-r border-black/10" : ""}`}
                     >
-                      <p className={`text-xl font-semibold ${index === 2 ? "text-owred" : ""}`}>
+                      <p className={`text-xl font-semibold ${index === 2 ? "text-accent" : ""}`}>
                         {value}
                       </p>
                       <p className="mt-1 text-[9px] uppercase tracking-[0.1em] text-black/60">
@@ -577,7 +577,7 @@ export default function AnalysisLibraryPage() {
                   aria-pressed={category === filter}
                   className={`min-h-9 shrink-0 rounded-full border px-4 text-[10px] font-bold uppercase tracking-[0.08em] transition ${
                     category === filter
-                      ? "border-owblue bg-owblue text-white"
+                      ? "border-primary bg-primary text-white"
                       : "border-black/15 bg-white text-black/65 hover:border-black/30"
                   }`}
                 >
@@ -596,7 +596,7 @@ export default function AnalysisLibraryPage() {
               ["Carry the limitation", "Keep the method, assumptions and caveat next to every output."],
             ].map(([title, copy], index) => (
               <article key={title} className="bg-white p-6">
-                <span className="text-[10px] font-bold uppercase tracking-[0.13em] text-owred">
+                <span className="text-[10px] font-bold uppercase tracking-[0.13em] text-accent">
                   0{index + 1}
                 </span>
                 <h2 className="mt-5 text-lg font-semibold tracking-[-0.025em]">{title}</h2>
@@ -631,7 +631,7 @@ export default function AnalysisLibraryPage() {
                   </div>
                   <div className="flex flex-1 flex-col p-6 sm:p-7">
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                      <p className="text-[9px] font-bold uppercase tracking-[0.13em] text-owblue">
+                      <p className="text-[9px] font-bold uppercase tracking-[0.13em] text-primary">
                         {analysis.category}
                       </p>
                       <span
@@ -645,7 +645,7 @@ export default function AnalysisLibraryPage() {
                     <h2 className="mt-5 text-2xl font-semibold tracking-[-0.04em]">
                       {analysis.title}
                     </h2>
-                    <div className="mt-5 border-l-2 border-owred pl-4">
+                    <div className="mt-5 border-l-2 border-accent pl-4">
                       <p className="text-[9px] font-bold uppercase tracking-[0.12em] text-black/60">
                         In plain English
                       </p>
@@ -663,7 +663,7 @@ export default function AnalysisLibraryPage() {
                     </div>
 
                     <details className="group mt-auto border-t border-black/10 pt-1">
-                      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 text-xs font-semibold text-owblue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-owblue">
+                      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 text-xs font-semibold text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
                         Definition, example and requirements
                         <span
                           aria-hidden="true"
@@ -686,7 +686,7 @@ export default function AnalysisLibraryPage() {
                           <ul className="space-y-2">
                             {analysis.inputs.map((input) => (
                               <li key={input} className="flex gap-2 text-xs leading-5 text-black/65">
-                                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-owblue" />
+                                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary" />
                                 {input}
                               </li>
                             ))}
@@ -699,7 +699,7 @@ export default function AnalysisLibraryPage() {
                           <ul className="space-y-2">
                             {analysis.outputs.map((output) => (
                               <li key={output} className="flex gap-2 text-xs leading-5 text-black/65">
-                                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-owred" />
+                                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />
                                 {output}
                               </li>
                             ))}
@@ -711,8 +711,8 @@ export default function AnalysisLibraryPage() {
                           </p>
                           <p className="text-xs leading-5 text-black/65">{analysis.example}</p>
                         </div>
-                        <div className="border border-owred/15 bg-owred/[0.035] p-4 sm:col-span-2">
-                          <p className="text-[9px] font-bold uppercase tracking-[0.12em] text-owred">
+                        <div className="border border-accent/15 bg-accent/[0.035] p-4 sm:col-span-2">
+                          <p className="text-[9px] font-bold uppercase tracking-[0.12em] text-accent">
                             Important limitation
                           </p>
                           <p className="mt-2 text-xs leading-5 text-black/65">
@@ -739,7 +739,7 @@ export default function AnalysisLibraryPage() {
         </section>
 
         <section className="px-6 pb-8 lg:px-10">
-          <div className="relative mx-auto max-w-[1360px] overflow-hidden rounded-[1.5rem] bg-owblue px-7 py-14 text-white sm:px-12 lg:px-16 lg:py-16">
+          <div className="relative mx-auto max-w-[1360px] overflow-hidden rounded-[1.5rem] bg-primary px-7 py-14 text-white sm:px-12 lg:px-16 lg:py-16">
             <div
               aria-hidden="true"
               className="absolute -right-20 -top-36 h-[420px] w-[420px] rounded-full border-[80px] border-white/[0.05]"
@@ -766,7 +766,7 @@ export default function AnalysisLibraryPage() {
                 </Link>
                 <Link
                   href="/workbench"
-                  className="inline-flex min-h-12 items-center justify-center rounded-md bg-white px-5 text-sm font-semibold text-owblue transition hover:bg-[#F3F2EE]"
+                  className="inline-flex min-h-12 items-center justify-center rounded-md bg-white px-5 text-sm font-semibold text-primary transition hover:bg-[#F3F2EE]"
                 >
                   Open workbench
                 </Link>

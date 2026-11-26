@@ -203,7 +203,7 @@ async def _save_supporting_file(
     if size == 0:
         destination.unlink(missing_ok=True)
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=422,
             detail=f"{role.replace('_', ' ').title()} is empty.",
         )
     return destination
@@ -236,7 +236,7 @@ async def create_analysis(
     except ValidationError as exc:
         messages = "; ".join(error["msg"] for error in exc.errors())
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=422,
             detail=f"Analysis configuration is invalid: {messages}",
         ) from exc
     valid_rows = int(
@@ -252,7 +252,7 @@ async def create_analysis(
         )
     if enrichment_file and parameters.enrichment_provider != "local_spatial":
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=422,
             detail=(
                 "An enrichment GeoJSON file is only used by the Local spatial "
                 "provider. Remove the file or select that provider."
@@ -367,7 +367,7 @@ def download_analysis(
     return FileResponse(
         path,
         media_type="application/zip",
-        filename=f"ow_geospatial_results_{record.id[:8]}.zip",
+        filename=f"geospatial_results_{record.id[:8]}.zip",
     )
 
 
@@ -705,7 +705,7 @@ def _software_versions() -> dict[str, str]:
     import shapely
 
     return {
-        "ow_geospatial": __version__,
+        "geospatial_capabilities": __version__,
         "python": platform.python_version(),
         "geopandas": gpd.__version__,
         "pandas": pd.__version__,
@@ -982,21 +982,21 @@ def _execute_analysis(analysis_id: str) -> None:
             save_static_map(
                 layer_payloads,
                 map_path,
-                title="OW GeoSpatial — Analytical Overview",
+                title="GeoSpatial Capabilities — Analytical Overview",
             )
             artifacts.append(map_path)
             report_paths = write_executive_summary(
                 results,
                 output,
                 dataset.quality_report_json or {},
-                title="OW GeoSpatial — Executive Summary",
+                title="GeoSpatial Capabilities — Executive Summary",
                 map_image="static_map.png",
             )
             artifacts.extend(Path(path) for path in report_paths.values())
             summary = generate_executive_summary(
                 results,
                 dataset.quality_report_json or {},
-                title="OW GeoSpatial — Executive Summary",
+                title="GeoSpatial Capabilities — Executive Summary",
                 map_image="static_map.png",
             )
             public_summary = {
@@ -1006,7 +1006,7 @@ def _execute_analysis(analysis_id: str) -> None:
             }
 
             completed_at = datetime.now(timezone.utc)
-            zip_path = output / f"ow_geospatial_results_{record.id[:8]}.zip"
+            zip_path = output / f"geospatial_results_{record.id[:8]}.zip"
             manifest = {
                 "analysis_id": record.id,
                 "dataset_id": dataset.id,

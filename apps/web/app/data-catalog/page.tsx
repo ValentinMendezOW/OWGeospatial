@@ -52,11 +52,11 @@ export default function DataCatalogPage() {
       <div className="h-1 bg-[linear-gradient(90deg,#E5253E_0_22%,#213A8F_22%_66%,#171A1F_66%)]" />
       <header className="border-b border-black/10 bg-white">
         <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-6 lg:px-10">
-          <Link href="/" className="flex items-center gap-4" aria-label="OW GeoSpatial home">
-            <img src="/ow-geospatial-mark.svg" alt="" className="h-9 w-9" />
+          <Link href="/" className="flex items-center gap-4" aria-label="GeoSpatial Capabilities home">
+            <img src="/geospatial-mark.svg" alt="" className="h-9 w-9" />
             <span className="h-7 w-px bg-black/15" />
             <span>
-              <span className="block text-sm font-semibold tracking-tight">OW GeoSpatial</span>
+              <span className="block text-sm font-semibold tracking-tight">GeoSpatial Capabilities</span>
               <span className="block text-[9px] uppercase tracking-[0.16em] text-black/40">
                 Public data catalog
               </span>
@@ -141,7 +141,7 @@ export default function DataCatalogPage() {
                   aria-pressed={region === filter}
                   className={`min-h-9 shrink-0 rounded-full border px-4 text-[10px] font-bold uppercase tracking-[0.08em] transition ${
                     region === filter
-                      ? "border-owblue bg-owblue text-white"
+                      ? "border-primary bg-primary text-white"
                       : "border-black/15 bg-white text-black/55 hover:border-black/30"
                   }`}
                 >
@@ -163,7 +163,7 @@ export default function DataCatalogPage() {
                   <a
                     key={geography.id}
                     href={`#${geography.id}`}
-                    className="block border-l-2 border-transparent py-1.5 pl-4 text-xs text-black/50 transition hover:border-owred hover:text-black"
+                    className="block border-l-2 border-transparent py-1.5 pl-4 text-xs text-black/50 transition hover:border-accent hover:text-black"
                   >
                     {geography.name}
                     <span className="ml-1 text-black/25">{geography.sources.length}</span>
@@ -190,7 +190,7 @@ export default function DataCatalogPage() {
                 >
                   <header className="flex flex-col gap-3 border-b border-black/10 px-5 py-5 sm:flex-row sm:items-end sm:justify-between sm:px-7">
                     <div>
-                      <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-owblue">
+                      <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-primary">
                         {geography.region}
                       </p>
                       <h2 className="mt-2 text-2xl font-semibold tracking-[-0.035em]">
@@ -231,7 +231,7 @@ export default function DataCatalogPage() {
                             href={source.url}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-start gap-1.5 text-xs font-semibold leading-5 text-owblue underline decoration-owblue/25 underline-offset-4 hover:decoration-owblue"
+                            className="inline-flex items-start gap-1.5 text-xs font-semibold leading-5 text-primary underline decoration-primary/25 underline-offset-4 hover:decoration-primary"
                           >
                             {source.name}
                             <span aria-hidden="true" className="text-[10px]">

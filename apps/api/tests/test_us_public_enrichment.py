@@ -57,7 +57,7 @@ def test_missing_credentials_report_health_and_fail_soft(monkeypatch, tmp_path):
     result = CensusACSProvider(cache_directory=tmp_path).enrich(points())
     assert result["acs_population"].isna().all()
     assert result["census_acs_warning"].notna().all()
-    assert "OWGEO_CENSUS_API_KEY" in result.attrs["enrichment_warning"]
+    assert "Census ACS API key" in result.attrs["enrichment_warning"]
 
 
 def test_provider_contract_and_shared_network_defaults(monkeypatch, tmp_path):

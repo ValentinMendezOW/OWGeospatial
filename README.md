@@ -1,6 +1,6 @@
-# OW GeoSpatial
+# GeoSpatial Capabilities
 
-OW GeoSpatial is a local-first geospatial analytics workbench for consultants.
+GeoSpatial Capabilities is a local-first geospatial analytics workbench for consultants.
 It turns a CSV or Excel file of point locations into a traceable quality review,
 footprint coverage, clustering, catchment overlap, directional cannibalization
 screening, white-space rankings, an interactive map, and a downloadable
@@ -25,7 +25,7 @@ No paid API, cloud account, proprietary GIS platform, or LLM is required.
 ## ChatGPT Enterprise data advisor
 
 The rollout package at
-[`deliverables/OW-Geospatial-Data-Advisor.zip`](deliverables/OW-Geospatial-Data-Advisor.zip)
+[`deliverables/Geospatial-Data-Advisor.zip`](deliverables/Geospatial-Data-Advisor.zip)
 turns a plain-language map brief into:
 
 - a recommended map and analytical unit;
@@ -111,6 +111,7 @@ The macOS/Linux shortcuts also require GNU Make.
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e "apps/api[dev]"
 npm --prefix apps/web ci
+npm --prefix apps/web exec -- playwright install chromium
 .\.venv\Scripts\python.exe scripts/generate_sample_data.py
 ```
 

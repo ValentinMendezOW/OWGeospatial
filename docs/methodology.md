@@ -1,6 +1,6 @@
 # Analysis methodology
 
-OW GeoSpatial is a screening tool for compact city or metro analyses. Source
+GeoSpatial Capabilities is a screening tool for compact city or metro analyses. Source
 coordinates are stored in WGS84 (`EPSG:4326`). Metric calculations use an
 estimated local projected CRS, normally the relevant UTM zone, and results are
 converted back to WGS84 for web mapping. The calculation CRS is saved in the

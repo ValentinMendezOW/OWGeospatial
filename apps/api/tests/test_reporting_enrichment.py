@@ -110,7 +110,7 @@ def test_local_spatial_enrichment_retains_selected_fields():
 def test_disabled_osm_provider_fails_gracefully_without_network():
     result = OpenStreetMapPOIProvider(enabled=False).enrich(point_frame())
     assert result["osm_poi_count"].isna().all()
-    assert "OWGEO_OSM_ENABLED" in result.attrs["enrichment_warning"]
+    assert "Enable OpenStreetMap enrichment" in result.attrs["enrichment_warning"]
 
 
 def test_enabled_osm_provider_uses_mocked_request_and_local_cache(
@@ -186,7 +186,7 @@ def test_rule_based_summary_contains_calculated_findings_and_writes_files(tmp_pa
     assert Path(paths["markdown"]).name == "executive_summary.md"
     assert Path(paths["html"]).name == "executive_summary.html"
     assert Path(paths["markdown"]).read_text(encoding="utf-8").startswith(
-        "# OW GeoSpatial"
+        "# GeoSpatial Capabilities"
     )
 
 

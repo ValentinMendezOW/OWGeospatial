@@ -51,7 +51,7 @@ async function proxy(request: NextRequest, context: RouteContext): Promise<Respo
     return Response.json(
       {
         detail:
-          "The OW GeoSpatial API is not running. Start the API and retry this action.",
+          "The GeoSpatial Capabilities API is not running. Start the API and retry this action.",
       },
       { status: 503 },
     );

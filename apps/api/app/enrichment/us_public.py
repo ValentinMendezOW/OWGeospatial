@@ -23,7 +23,7 @@ import pandas as pd
 from .base import EnrichmentProvider
 
 
-_USER_AGENT = "OWGeoSpatial-MVP/1.0"
+_USER_AGENT = "GeoSpatial-Capabilities/1.0"
 
 
 class _PublicServiceError(RuntimeError):
@@ -124,12 +124,12 @@ def _redact(payload: Any, secrets: tuple[str, ...]) -> Any:
     return json.loads(text)
 
 
-def _configured_health(value: str, env_name: str, endpoint: str) -> dict:
+def _configured_health(value: str, configuration: str, endpoint: str) -> dict:
     if not value:
         return {
             "available": False,
             "status": "missing_configuration",
-            "detail": f"Set {env_name} to enable this provider.",
+            "detail": f"Configure {configuration} to enable this provider.",
         }
     if not endpoint.startswith(("http://", "https://")):
         return {
@@ -207,7 +207,7 @@ class CensusACSProvider(EnrichmentProvider):
         "at Census tract level."
     )
     supported_geography = "United States and Puerto Rico"
-    required_configuration = ("OWGEO_CENSUS_API_KEY",)
+    required_configuration = ("Census ACS API key",)
     supported_input_geometry = ("Point", "Polygon", "MultiPolygon")
     available_fields = (
         "census_tract_geoid",
@@ -245,7 +245,7 @@ class CensusACSProvider(EnrichmentProvider):
 
     def health(self) -> dict:
         return _configured_health(
-            self.api_key, "OWGEO_CENSUS_API_KEY", self.acs_endpoint
+            self.api_key, "the Census ACS API key", self.acs_endpoint
         )
 
     def tract_layer(
@@ -548,7 +548,7 @@ class BEARegionalProvider(EnrichmentProvider):
     category = "optional"
     description = "Latest BEA CAINC1 county per-capita personal income."
     supported_geography = "United States counties"
-    required_configuration = ("OWGEO_BEA_API_KEY",)
+    required_configuration = ("BEA API key",)
     supported_input_geometry = ("Point", "Polygon", "MultiPolygon")
     available_fields = (
         "bea_geofips",
@@ -578,7 +578,7 @@ class BEARegionalProvider(EnrichmentProvider):
         self.batch_size = max(1, int(batch_size))
 
     def health(self) -> dict:
-        return _configured_health(self.api_key, "OWGEO_BEA_API_KEY", self.endpoint)
+        return _configured_health(self.api_key, "the BEA API key", self.endpoint)
 
     def enrich(
         self,
@@ -810,7 +810,7 @@ class HUDUSPSCrosswalkProvider(EnrichmentProvider):
         "residential-address allocation ratio."
     )
     supported_geography = "United States ZIP Codes"
-    required_configuration = ("OWGEO_HUD_USPS_TOKEN",)
+    required_configuration = ("HUD-USPS token",)
     supported_input_geometry = ("Point", "Polygon", "MultiPolygon")
     available_fields = (
         "hud_primary_tract",
@@ -847,7 +847,7 @@ class HUDUSPSCrosswalkProvider(EnrichmentProvider):
 
     def health(self) -> dict:
         return _configured_health(
-            self.token, "OWGEO_HUD_USPS_TOKEN", self.endpoint
+            self.token, "the HUD-USPS token", self.endpoint
         )
 
     def enrich(
@@ -1016,7 +1016,7 @@ class OpenRouteServiceProvider(EnrichmentProvider):
         "from openrouteservice."
     )
     supported_geography = "openrouteservice driving-car coverage"
-    required_configuration = ("OWGEO_ORS_API_KEY", "reference_points")
+    required_configuration = ("openrouteservice API key", "reference_points")
     supported_input_geometry = ("Point",)
     available_fields = (
         "ors_nearest_drive_minutes",
@@ -1050,7 +1050,7 @@ class OpenRouteServiceProvider(EnrichmentProvider):
 
     def health(self) -> dict:
         return _configured_health(
-            self.api_key, "OWGEO_ORS_API_KEY", self.endpoint
+            self.api_key, "the openrouteservice API key", self.endpoint
         )
 
     def enrich(

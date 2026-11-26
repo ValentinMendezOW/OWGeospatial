@@ -77,7 +77,7 @@ def _raise_dataset_error(exc: Exception) -> None:
     elif isinstance(exc, UnsupportedFileError):
         code = status.HTTP_415_UNSUPPORTED_MEDIA_TYPE
     else:
-        code = status.HTTP_422_UNPROCESSABLE_ENTITY
+        code = 422
     raise HTTPException(status_code=code, detail=str(exc)) from exc
 
 

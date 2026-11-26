@@ -1,9 +1,32 @@
 import { expect, test } from "@playwright/test";
 
-test("introduces the platform and opens the OW GeoSpatial workbench", async ({ page }) => {
+test("uses GeoSpatial Capabilities branding across the platform", async ({ page }) => {
+  for (const route of ["/", "/analysis-library", "/data-catalog", "/workbench"]) {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto(route);
+    await expect(page).toHaveTitle("GeoSpatial Capabilities");
+    await expect(
+      page.getByRole("link", { name: /GeoSpatial Capabilities (home|overview)/ }),
+    ).toBeVisible();
+    await expect(page.locator("body")).not.toContainText(/Oliver\s+Wyman|\bOW\b|\binternal\b/i);
+    await expect(page.locator('link[rel="icon"]')).toHaveAttribute(
+      "href",
+      "/geospatial-mark.svg",
+    );
+    await page.setViewportSize({ width: 390, height: 844 });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+    ).toBe(true);
+  }
+  const icon = await page.request.get("/geospatial-mark.svg");
+  expect(icon.ok()).toBe(true);
+  expect(await icon.text()).toContain("GeoSpatial Capabilities mark");
+});
+
+test("introduces the platform and opens the GeoSpatial Capabilities workbench", async ({ page }) => {
   await page.goto("/");
 
-  await expect(page).toHaveTitle("OW GeoSpatial");
+  await expect(page).toHaveTitle("GeoSpatial Capabilities");
   await expect(
     page.getByRole("heading", { name: "Location evidence built for the case." }),
   ).toBeVisible();
@@ -36,7 +59,7 @@ test("introduces the platform and opens the OW GeoSpatial workbench", async ({ p
   ]);
   expect(dataBox?.y).toBe(analysisBox?.y);
   expect(workbenchBox?.y).toBeGreaterThan((dataBox?.y ?? 0) + (dataBox?.height ?? 0));
-  await expect(dataCatalog).toHaveClass(/bg-owblue/);
+  await expect(dataCatalog).toHaveClass(/bg-primary/);
   await expect(analysisLibrary).toHaveClass(/bg-ink/);
   await expect(workbench).toHaveClass(/bg-black\/\[0\.035\]/);
   await expect(analysisLibrary).toHaveAttribute("href", "/analysis-library");

@@ -865,12 +865,12 @@ export default function Workbench() {
         <Link
           href="/"
           className="flex min-w-0 items-center gap-4"
-          aria-label="Return to OW GeoSpatial overview"
+          aria-label="Return to GeoSpatial Capabilities overview"
         >
-          <img src="/ow-geospatial-mark.svg" alt="" className="h-8 w-8 shrink-0" />
+          <img src="/geospatial-mark.svg" alt="" className="h-8 w-8 shrink-0" />
           <span className="h-6 w-px bg-black/15" />
           <div className="min-w-0">
-            <span className="block truncate text-sm font-semibold tracking-tight">OW GeoSpatial</span>
+            <span className="block truncate text-sm font-semibold tracking-tight">GeoSpatial Capabilities</span>
             <span className="hidden text-[10px] uppercase tracking-[0.12em] text-black/40 sm:block">
               Location intelligence workbench
             </span>
@@ -916,7 +916,7 @@ export default function Workbench() {
             </button>
           ) : (
             <span className="rounded-full border border-black/10 px-3 py-1 text-[10px] font-semibold text-black/45">
-              Internal MVP
+              Analysis workbench
             </span>
           )}
         </div>
@@ -992,7 +992,7 @@ export default function Workbench() {
               <SectionHeader
                 eyebrow="Step 1 of 4 · Upload"
                 title="Start with your location data"
-                description="Add a CSV or Excel workbook to inspect its structure before any data is changed. Files remain local to this OW GeoSpatial environment."
+                description="Add a CSV or Excel workbook to inspect its structure before any data is changed. Files remain local to this GeoSpatial Capabilities environment."
               />
 
               {!uploadReady ? (
@@ -1009,15 +1009,15 @@ export default function Workbench() {
                     onDrop={handleDrop}
                     className={`m-5 rounded-lg border border-dashed px-6 py-14 text-center transition sm:m-7 sm:py-20 ${
                       isDragging
-                        ? "border-owblue bg-[#F0F3FC]"
+                        ? "border-primary bg-[#F0F3FC]"
                         : selectedFile
                           ? "border-[#68A990] bg-[#F4FAF7]"
-                          : "border-black/20 bg-[#FAFAF8] hover:border-owblue/50"
+                          : "border-black/20 bg-[#FAFAF8] hover:border-primary/50"
                     }`}
                   >
                     <div
                       className={`mx-auto mb-5 grid h-12 w-12 place-items-center rounded-full ${
-                        selectedFile ? "bg-[#DCEFE7] text-[#176B56]" : "bg-owblue/10 text-owblue"
+                        selectedFile ? "bg-[#DCEFE7] text-[#176B56]" : "bg-primary/10 text-primary"
                       }`}
                     >
                       {selectedFile ? (
@@ -1127,7 +1127,7 @@ export default function Workbench() {
                   <section className="panel overflow-hidden">
                     <div className="flex flex-col justify-between gap-4 px-5 py-5 sm:flex-row sm:items-center sm:px-6">
                       <div className="flex min-w-0 items-center gap-3">
-                        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#EAF0FC] text-xs font-bold text-owblue">
+                        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#EAF0FC] text-xs font-bold text-primary">
                           {dataset.file_extension.replace(".", "").toUpperCase()}
                         </span>
                         <div className="min-w-0">
@@ -1230,7 +1230,7 @@ export default function Workbench() {
                   <SectionHeader
                     eyebrow="Step 2 of 4 · Detect & clean"
                     title="Confirm how fields should be used"
-                    description="OW GeoSpatial combined field names, data types, coordinate ranges, valid-value shares, and latitude and longitude pairing. Correct any suggestion before cleaning."
+                    description="GeoSpatial Capabilities combined field names, data types, coordinate ranges, valid-value shares, and latitude and longitude pairing. Correct any suggestion before cleaning."
                     action={
                       <button
                         type="button"
@@ -1302,7 +1302,7 @@ export default function Workbench() {
                       <article key={String(label)} className="panel relative overflow-hidden p-5">
                         <span
                           className={`absolute inset-x-0 top-0 h-0.5 ${
-                            index === 2 ? "bg-[#D7A44A]" : "bg-owblue"
+                            index === 2 ? "bg-[#D7A44A]" : "bg-primary"
                           }`}
                         />
                         <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-black/40">
@@ -1753,13 +1753,13 @@ export default function Workbench() {
                                                 ),
                                           }))
                                         }
-                                        className="h-3.5 w-3.5 shrink-0 accent-owblue"
+                                        className="h-3.5 w-3.5 shrink-0 accent-primary"
                                       />
                                       <span className="min-w-0 truncate" title={field}>
                                         {field}
                                       </span>
                                       {isDemandField ? (
-                                        <span className="ml-auto shrink-0 text-[9px] font-bold uppercase tracking-wide text-owblue">
+                                        <span className="ml-auto shrink-0 text-[9px] font-bold uppercase tracking-wide text-primary">
                                           Demand
                                         </span>
                                       ) : null}
@@ -1825,7 +1825,7 @@ export default function Workbench() {
                             title={provider.health?.detail ?? undefined}
                             className={`rounded-lg border p-3 ${
                               available
-                                ? "cursor-pointer border-black/10 bg-white hover:border-owblue/30"
+                                ? "cursor-pointer border-black/10 bg-white hover:border-primary/30"
                                 : "cursor-not-allowed border-black/[0.07] bg-black/[0.025] text-black/45"
                             }`}
                           >
@@ -1849,7 +1849,7 @@ export default function Workbench() {
                                         ),
                                   }))
                                 }
-                                className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-owblue"
+                                className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-primary"
                               />
                               <span className="min-w-0">
                                 <span className="flex flex-wrap items-center justify-between gap-1">
@@ -1888,7 +1888,7 @@ export default function Workbench() {
                         }))
                       }
                       required
-                      className="mt-0.5 h-4 w-4 shrink-0 accent-owblue"
+                      className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
                     />
                     <span>
                       <span className="block text-sm font-semibold">
@@ -1967,7 +1967,7 @@ export default function Workbench() {
                       ? "Analysis needs attention"
                       : "Building the geographic evidence"
                   }
-                  description="OW GeoSpatial is calculating coverage, DBSCAN clusters, exact overlap, directional risk, white-space cells, and the deterministic executive summary."
+                  description="GeoSpatial Capabilities is calculating coverage, DBSCAN clusters, exact overlap, directional risk, white-space cells, and the deterministic executive summary."
                 />
                 <div className="panel overflow-hidden">
                   <div className="bg-ink px-6 py-7 text-white sm:px-8">
@@ -2015,7 +2015,7 @@ export default function Workbench() {
                               complete
                                 ? "border-[#80B19E]/35 bg-[#EDF7F3]"
                                 : active
-                                  ? "border-owblue/25 bg-[#F0F3FC]"
+                                  ? "border-primary/25 bg-[#F0F3FC]"
                                   : "border-black/10 bg-[#FAFAF8]"
                             }`}
                           >
@@ -2024,7 +2024,7 @@ export default function Workbench() {
                                 complete
                                   ? "bg-[#D7ECE4] text-[#176B56]"
                                   : active
-                                    ? "bg-owblue text-white"
+                                    ? "bg-primary text-white"
                                     : "border border-black/15 text-black/35"
                               }`}
                             >

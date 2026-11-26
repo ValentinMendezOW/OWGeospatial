@@ -25,7 +25,7 @@ _load_env_file(PROJECT_ROOT / ".env")
 
 @dataclass
 class Settings:
-    app_name: str = os.getenv("OWGEO_APP_NAME", "OW GeoSpatial API")
+    app_name: str = os.getenv("OWGEO_APP_NAME", "GeoSpatial Capabilities API")
     environment: str = os.getenv("OWGEO_ENVIRONMENT", "development")
     api_prefix: str = os.getenv("OWGEO_API_PREFIX", "/api")
     data_dir: Path = Path(os.getenv("OWGEO_DATA_DIR", str(PROJECT_ROOT / "data")))

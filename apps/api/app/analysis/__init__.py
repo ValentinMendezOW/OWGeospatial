@@ -1,4 +1,4 @@
-"""Public, framework-independent OW GeoSpatial analytical API."""
+"""Public, framework-independent GeoSpatial Capabilities analytical API."""
 
 from .cannibalization import score_cannibalization
 from .clustering import cluster_locations

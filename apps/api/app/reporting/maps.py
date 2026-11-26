@@ -11,7 +11,7 @@ def save_static_map(
     layers: dict[str, gpd.GeoDataFrame | dict],
     output_path: str | Path,
     *,
-    title: str = "OW GeoSpatial — Analytical Overview",
+    title: str = "GeoSpatial Capabilities — Analytical Overview",
 ) -> str:
     """Render available GeoDataFrame/GeoJSON layers without requiring a basemap."""
     import matplotlib

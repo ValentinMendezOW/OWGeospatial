@@ -1,6 +1,6 @@
 # Architecture
 
-OW GeoSpatial is a local-first monorepo with two runtime services:
+GeoSpatial Capabilities is a local-first monorepo with two runtime services:
 
 ```text
 Browser

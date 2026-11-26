@@ -71,8 +71,8 @@ async function request<T>(
     }
     throw new ApiError(
       error instanceof Error
-        ? `Could not reach the OW GeoSpatial API: ${error.message}`
-        : "Could not reach the OW GeoSpatial API.",
+        ? `Could not reach the GeoSpatial Capabilities API: ${error.message}`
+        : "Could not reach the GeoSpatial Capabilities API.",
       0,
     );
   } finally {

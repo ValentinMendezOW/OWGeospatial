@@ -150,13 +150,13 @@ export default function Home() {
     <div className="min-h-screen bg-[#F3F2EE] text-ink">
       <div className="h-1 bg-[linear-gradient(90deg,#E5253E_0_18%,#213A8F_18%_62%,#171A1F_62%)]" />
       <header className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-6 lg:px-10">
-        <Link href="/" className="flex items-center gap-4" aria-label="OW GeoSpatial home">
-          <img src="/ow-geospatial-mark.svg" alt="" className="h-9 w-9" />
+        <Link href="/" className="flex items-center gap-4" aria-label="GeoSpatial Capabilities home">
+          <img src="/geospatial-mark.svg" alt="" className="h-9 w-9" />
           <span className="h-7 w-px bg-black/15" />
           <span>
-            <span className="block text-sm font-semibold tracking-tight">OW GeoSpatial</span>
+            <span className="block text-sm font-semibold tracking-tight">GeoSpatial Capabilities</span>
             <span className="block text-[9px] uppercase tracking-[0.16em] text-black/40">
-              Internal decision platform
+              Location intelligence platform
             </span>
           </span>
         </Link>
@@ -178,9 +178,6 @@ export default function Home() {
           </a>
         </nav>
         <div className="flex items-center gap-3">
-          <span className="hidden rounded-full border border-black/10 bg-white/70 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-black/45 sm:block">
-            Oliver Wyman internal
-          </span>
           <Link
             href="/workbench"
             className="inline-flex min-h-10 items-center gap-2 rounded-md border border-black/10 bg-white/60 px-4 text-xs font-semibold text-black/55 transition hover:border-black/20 hover:bg-white hover:text-black"
@@ -194,10 +191,10 @@ export default function Home() {
       <main>
         <section className="mx-auto grid min-h-[calc(100vh-84px)] max-w-[1440px] items-center gap-12 px-6 py-14 lg:grid-cols-[0.9fr_1.1fr] lg:px-10 lg:py-20">
           <div className="max-w-3xl">
-            <p className="eyebrow">OW GeoSpatial | Internal platform</p>
+            <p className="eyebrow">GeoSpatial Capabilities</p>
             <h1 className="mt-5 text-[3.15rem] font-semibold leading-[0.98] tracking-[-0.06em] sm:text-[4.35rem] lg:text-[5rem]">
               Location evidence
-              <span className="block text-owblue">built for the case.</span>
+              <span className="block text-primary">built for the case.</span>
             </h1>
             <p className="mt-7 max-w-2xl text-base leading-7 text-black/60 sm:text-lg sm:leading-8">
               Clean location data, test coverage and overlap, identify gaps, and
@@ -206,7 +203,7 @@ export default function Home() {
             <div className="mt-9 grid max-w-2xl gap-3 sm:grid-cols-2">
               <Link
                 href="/data-catalog"
-                className="inline-flex min-h-20 items-center justify-between rounded-md border border-owblue bg-owblue px-6 text-base font-semibold text-white transition hover:bg-[#182F7A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-owblue"
+                className="inline-flex min-h-20 items-center justify-between rounded-md border border-primary bg-primary px-6 text-base font-semibold text-white transition hover:bg-[#182F7A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 Data catalog
                 <span aria-hidden="true">→</span>
@@ -244,7 +241,7 @@ export default function Home() {
 
           <div className="relative mx-auto w-full max-w-[650px]">
             <div className="relative overflow-hidden rounded-xl border border-black/15 bg-white shadow-[0_24px_70px_rgba(23,26,31,0.14)]">
-              <div className="h-1 bg-owblue" />
+              <div className="h-1 bg-primary" />
               <div className="flex items-center justify-between border-b border-black/10 bg-white px-5 py-4 sm:px-6">
                 <div>
                   <p className="text-sm font-semibold">Dallas footprint review</p>
@@ -252,7 +249,7 @@ export default function Home() {
                     76 locations | 3 km screen | Demo data
                   </p>
                 </div>
-                <span className="border border-owblue/25 bg-owblue/[0.05] px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.08em] text-owblue">
+                <span className="border border-primary/25 bg-primary/[0.05] px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.08em] text-primary">
                   Illustrative
                 </span>
               </div>
@@ -322,7 +319,7 @@ export default function Home() {
                     key={label}
                     className={`px-4 py-4 sm:px-5 ${index < 2 ? "border-r border-black/10" : ""}`}
                   >
-                    <dt className={`text-xl font-semibold ${index === 2 ? "text-owred" : "text-ink"}`}>
+                    <dt className={`text-xl font-semibold ${index === 2 ? "text-accent" : "text-ink"}`}>
                       {value}
                     </dt>
                     <dd className="mt-1 text-[9px] uppercase tracking-[0.11em] text-black/40">
@@ -351,7 +348,7 @@ export default function Home() {
               <ol className="grid gap-px overflow-hidden rounded-2xl border border-black/10 bg-black/10 sm:grid-cols-2">
                 {workflow.map((step) => (
                   <li key={step.number} className="min-h-56 bg-[#F8F8F5] p-7 sm:p-8">
-                    <span className="block text-[2.75rem] font-semibold leading-none tracking-[-0.06em] text-owred">
+                    <span className="block text-[2.75rem] font-semibold leading-none tracking-[-0.06em] text-accent">
                       {step.number}
                     </span>
                     <h3 className="mt-10 text-xl font-semibold tracking-[-0.03em]">
@@ -385,10 +382,10 @@ export default function Home() {
                 className="group flex min-h-[310px] flex-col bg-[#F8F8F5] p-7 transition hover:bg-white sm:p-8"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-owblue">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-primary">
                     0{index + 1}
                   </span>
-                  <span className="h-2 w-2 bg-owred" aria-hidden="true" />
+                  <span className="h-2 w-2 bg-accent" aria-hidden="true" />
                 </div>
                 <h3 className="mt-10 text-xl font-semibold tracking-[-0.035em]">{play.title}</h3>
                 <p className="mt-4 text-xl font-medium leading-7 tracking-[-0.025em]">
@@ -498,7 +495,7 @@ export default function Home() {
                 ["Export package", "Maps, metrics and methods leave the workbench in one package."],
               ].map(([title, copy]) => (
                 <article key={title} className="bg-[#F8F8F5] p-7 lg:min-h-52 lg:p-8">
-                  <div className="h-1 w-8 bg-owred" />
+                  <div className="h-1 w-8 bg-accent" />
                   <h3 className="mt-9 text-lg font-semibold tracking-[-0.025em]">{title}</h3>
                   <p className="mt-3 text-xs leading-5 text-black/50">{copy}</p>
                 </article>
@@ -530,9 +527,9 @@ export default function Home() {
                   <span
                     className={`px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.1em] ${
                       caseStudy.status === "Delivered"
-                        ? "bg-owblue text-white"
+                        ? "bg-primary text-white"
                         : caseStudy.status === "Asset"
-                          ? "bg-owred text-white"
+                          ? "bg-accent text-white"
                           : "border border-black/15 text-black/45"
                     }`}
                   >
@@ -542,7 +539,7 @@ export default function Home() {
                     0{index + 1}
                   </span>
                 </div>
-                <p className="mt-10 text-[9px] font-bold uppercase tracking-[0.13em] text-owred">
+                <p className="mt-10 text-[9px] font-bold uppercase tracking-[0.13em] text-accent">
                   {caseStudy.sector}
                 </p>
                 <h3 className="mt-3 text-2xl font-semibold tracking-[-0.04em]">
@@ -557,12 +554,12 @@ export default function Home() {
 
           <p className="mt-5 text-[10px] leading-5 text-black/40">
             Client references are anonymized. Proposal work is labeled separately from
-            delivered engagements. Asset identifies a reusable internal analytical tool.
+            delivered engagements. Asset identifies a reusable analytical tool.
           </p>
         </section>
 
         <section className="px-6 py-6 lg:px-10">
-          <div className="relative mx-auto max-w-[1360px] overflow-hidden rounded-[1.5rem] bg-owblue px-7 py-16 text-white sm:px-12 lg:px-16 lg:py-20">
+          <div className="relative mx-auto max-w-[1360px] overflow-hidden rounded-[1.5rem] bg-primary px-7 py-16 text-white sm:px-12 lg:px-16 lg:py-20">
             <div
               aria-hidden="true"
               className="absolute -right-20 -top-36 h-[420px] w-[420px] rounded-full border-[80px] border-white/[0.05]"
@@ -578,7 +575,7 @@ export default function Home() {
               </div>
               <Link
                 href="/workbench"
-                className="inline-flex min-h-12 shrink-0 items-center justify-center gap-3 rounded-md bg-white px-6 text-sm font-semibold text-owblue transition hover:bg-[#F3F2EE] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex min-h-12 shrink-0 items-center justify-center gap-3 rounded-md bg-white px-6 text-sm font-semibold text-primary transition hover:bg-[#F3F2EE] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 Open the workbench
                 <span aria-hidden="true">→</span>
@@ -589,7 +586,7 @@ export default function Home() {
       </main>
 
       <footer className="mx-auto flex max-w-[1440px] flex-col gap-4 px-6 py-10 text-[10px] uppercase tracking-[0.12em] text-black/35 sm:flex-row sm:items-center sm:justify-between lg:px-10">
-        <span>OW GeoSpatial · Internal Oliver Wyman capability</span>
+        <span>GeoSpatial Capabilities · Location intelligence</span>
         <span>Screening evidence · Validate before client use</span>
       </footer>
     </div>

@@ -132,7 +132,7 @@ class OpenStreetMapPOIProvider(EnrichmentProvider):
         "public endpoints are not appropriate for production-scale traffic."
     )
     supported_geography = "OpenStreetMap coverage"
-    required_configuration = ("OWGEO_OSM_ENABLED", "OWGEO_OVERPASS_URL")
+    required_configuration = ("OpenStreetMap enabled", "Overpass URL")
     supported_input_geometry = ("Point", "Polygon", "MultiPolygon")
     available_fields = ("osm_poi_count",)
     _request_lock = threading.Lock()
@@ -170,13 +170,13 @@ class OpenStreetMapPOIProvider(EnrichmentProvider):
             return {
                 "available": False,
                 "status": "disabled",
-                "detail": "Set OWGEO_OSM_ENABLED=true to enable the optional provider.",
+                "detail": "Enable OpenStreetMap enrichment in the server configuration to use this provider.",
             }
         if not self.endpoint.startswith(("http://", "https://")):
             return {
                 "available": False,
                 "status": "misconfigured",
-                "detail": "OWGEO_OVERPASS_URL must use http or https.",
+                "detail": "The Overpass URL must use http or https.",
             }
         return {
             "available": True,
@@ -259,7 +259,7 @@ class OpenStreetMapPOIProvider(EnrichmentProvider):
             request = urllib.request.Request(
                 self.endpoint,
                 data=body,
-                headers={"User-Agent": "OWGeoSpatial-MVP/1.0"},
+                headers={"User-Agent": "GeoSpatial-Capabilities/1.0"},
             )
             with urllib.request.urlopen(request, timeout=self.timeout_seconds) as response:
                 payload = json.loads(response.read().decode("utf-8"))

@@ -483,7 +483,7 @@ export default function ResultsDashboard({
           <article key={kpi.label} className="panel relative min-h-32 overflow-hidden p-4">
             <span
               className={`absolute inset-x-0 top-0 h-0.5 ${
-                index === 4 ? "bg-owred" : index === 5 ? "bg-[#8F6CAE]" : "bg-owblue"
+                index === 4 ? "bg-accent" : index === 5 ? "bg-[#8F6CAE]" : "bg-primary"
               }`}
             />
             <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-black/45">
@@ -506,7 +506,7 @@ export default function ResultsDashboard({
               onClick={() => setTab(item.id)}
               className={`whitespace-nowrap border-b-2 px-0.5 pb-3 text-sm font-semibold transition ${
                 tab === item.id
-                  ? "border-owblue text-owblue"
+                  ? "border-primary text-primary"
                   : "border-transparent text-black/45 hover:text-black"
               }`}
             >
@@ -533,7 +533,7 @@ export default function ResultsDashboard({
                   <ol className="mt-3 space-y-3">
                     {findings.map((finding, index) => (
                       <li key={finding} className="flex gap-3 text-sm leading-5">
-                        <span className="mt-0.5 text-[10px] font-bold text-owblue">
+                        <span className="mt-0.5 text-[10px] font-bold text-primary">
                           {String(index + 1).padStart(2, "0")}
                         </span>
                         <span>{finding}</span>
@@ -548,7 +548,7 @@ export default function ResultsDashboard({
                   <ul className="mt-3 space-y-2">
                     {implications.map((item) => (
                       <li key={item} className="flex gap-2 text-xs leading-5 text-black/65">
-                        <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-owred" />
+                        <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                         {item}
                       </li>
                     ))}

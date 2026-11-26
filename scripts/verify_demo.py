@@ -1,4 +1,4 @@
-"""Run the bundled OW GeoSpatial workflow against an isolated in-process API."""
+"""Run the bundled GeoSpatial Capabilities workflow against an isolated in-process API."""
 
 from __future__ import annotations
 
@@ -204,7 +204,7 @@ def _verify(client, *, public_services: bool = False) -> dict:
     assert manifest["calculation_crs"]
     assert manifest["source_crs"] == "EPSG:4326"
     assert manifest["random_seed"] == 20260727
-    assert manifest["software_versions"]["ow_geospatial"]
+    assert manifest["software_versions"]["geospatial_capabilities"]
 
     download = client.get(payload["download_url"])
     if download.status_code != 200:
@@ -267,7 +267,7 @@ def main() -> int:
     )
     args = parser.parse_args()
     try:
-        with tempfile.TemporaryDirectory(prefix="owgeo-demo-") as temporary:
+        with tempfile.TemporaryDirectory(prefix="geospatial-demo-") as temporary:
             data_dir = Path(temporary)
             os.environ["OWGEO_DATA_DIR"] = str(data_dir)
             os.environ["OWGEO_DATABASE_URL"] = (
@@ -283,7 +283,7 @@ def main() -> int:
         quality = result["quality"]
         metrics = result["metrics"]
         print(
-            f"OW GeoSpatial {'public-data ' if args.public else ''}demo verified: "
+            f"GeoSpatial Capabilities {'public-data ' if args.public else ''}demo verified: "
             f"{quality['valid_rows']} valid / {quality['rejected_rows']} rejected; "
             f"{metrics['clustering']['cluster_count']} clusters; "
             f"{metrics['overlap']['overlapping_pair_count']} overlap pairs; "
@@ -291,7 +291,7 @@ def main() -> int:
         )
         return 0
     except Exception as exc:
-        print(f"OW GeoSpatial demo verification failed: {exc}", file=sys.stderr)
+        print(f"GeoSpatial Capabilities demo verification failed: {exc}", file=sys.stderr)
         return 1
 
 

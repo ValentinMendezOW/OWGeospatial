@@ -1,4 +1,4 @@
-"""Generate deterministic, entirely synthetic OW GeoSpatial demo data."""
+"""Generate deterministic, entirely synthetic GeoSpatial Capabilities demo data."""
 
 from __future__ import annotations
 

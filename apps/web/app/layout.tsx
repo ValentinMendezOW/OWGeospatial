@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "OW GeoSpatial",
+  title: "GeoSpatial Capabilities",
   description:
-    "Oliver Wyman's internal workbench for location data, network diagnostics and geospatial source planning.",
+    "A workbench for location data, network diagnostics and geospatial source planning.",
   icons: {
-    icon: "/ow-geospatial-mark.svg",
+    icon: "/geospatial-mark.svg",
   },
 };
 

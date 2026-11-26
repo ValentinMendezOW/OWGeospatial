@@ -94,7 +94,7 @@ def generate_executive_summary(
     results: dict[str, Any],
     data_quality: dict[str, Any] | None = None,
     *,
-    title: str = "OW GeoSpatial — Executive Summary",
+    title: str = "GeoSpatial Capabilities — Executive Summary",
     objective: str = (
         "Assess the geographic footprint, proximity patterns, directional overlap risk, "
         "and potential white-space opportunities."

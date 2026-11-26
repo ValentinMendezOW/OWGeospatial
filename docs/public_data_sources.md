@@ -1,6 +1,6 @@
 # Public data sources
 
-OW GeoSpatial includes a focused set of U.S. public-data connectors for the
+GeoSpatial Capabilities includes a focused set of U.S. public-data connectors for the
 general location-strategy demo. They are optional, cached locally, and never
 required for the deterministic offline workflow.
 

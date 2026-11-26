@@ -37,7 +37,7 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(
-    title="OW GeoSpatial API",
+    title="GeoSpatial Capabilities API",
     description="Local, consulting-grade geospatial analytics.",
     version=__version__,
     lifespan=lifespan,
@@ -66,7 +66,7 @@ async def require_proxy_token(request: Request, call_next):
     ):
         return JSONResponse(
             status_code=401,
-            content={"detail": "This API route is available through OW GeoSpatial."},
+            content={"detail": "This API route is available through GeoSpatial Capabilities."},
         )
     return await call_next(request)
 

@@ -49,15 +49,15 @@ function loadLeaflet(): Promise<LeafletNamespace> {
   if (leafletPromise) return leafletPromise;
 
   leafletPromise = new Promise((resolve, reject) => {
-    if (!document.querySelector('link[data-ow-leaflet="true"]')) {
+    if (!document.querySelector('link[data-leaflet="true"]')) {
       const stylesheet = document.createElement("link");
       stylesheet.rel = "stylesheet";
       stylesheet.href = "/vendor/leaflet/leaflet.css";
-      stylesheet.dataset.owLeaflet = "true";
+      stylesheet.dataset.leaflet = "true";
       document.head.appendChild(stylesheet);
     }
     const existing = document.querySelector<HTMLScriptElement>(
-      'script[data-ow-leaflet="true"]',
+      'script[data-leaflet="true"]',
     );
     const script = existing ?? document.createElement("script");
     const ready = () =>
@@ -70,7 +70,7 @@ function loadLeaflet(): Promise<LeafletNamespace> {
     );
     if (!existing) {
       script.src = "/vendor/leaflet/leaflet.js";
-      script.dataset.owLeaflet = "true";
+      script.dataset.leaflet = "true";
       script.defer = true;
       document.head.appendChild(script);
     }
@@ -227,7 +227,7 @@ function popupContent(feature: GeoJsonFeature): string {
   const entries = Object.entries(properties)
     .filter(([, value]) => value !== null && typeof value !== "object")
     .slice(0, 7);
-  return `<div class="ow-map-popup"><strong>${escapeHtml(featureLabel(feature))}</strong>${entries
+  return `<div class="map-popup"><strong>${escapeHtml(featureLabel(feature))}</strong>${entries
     .map(
       ([key, value]) =>
         `<div><span>${escapeHtml(key.replaceAll("_", " "))}</span><b>${escapeHtml(value)}</b></div>`,
@@ -394,7 +394,7 @@ export default function LeafletMap({ layers }: LeafletMapProps) {
                 onChange={(event) =>
                   setVisibility((current) => ({ ...current, [name]: event.target.checked }))
                 }
-                className="h-3.5 w-3.5 accent-owblue"
+                className="h-3.5 w-3.5 accent-primary"
               />
               <span
                 className="h-2.5 w-2.5 shrink-0 rounded-sm"

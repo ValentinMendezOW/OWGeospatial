@@ -85,7 +85,7 @@ export function SortableTable({
                     <button
                       type="button"
                       onClick={() => changeSort(column.key)}
-                      className="inline-flex items-center gap-1.5 hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-owblue"
+                      className="inline-flex items-center gap-1.5 hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                       aria-label={`Sort ${title} by ${column.label}`}
                     >
                       {column.label}
