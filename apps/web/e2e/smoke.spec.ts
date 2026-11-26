@@ -5,6 +5,15 @@ test("uses GeoSpatial Capabilities branding across the platform", async ({ page 
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto(route);
     await expect(page).toHaveTitle("GeoSpatial Capabilities");
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+      "content",
+      "GeoSpatial Capabilities",
+    );
+    await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute(
+      "content",
+      "GeoSpatial Capabilities",
+    );
+    expect(await page.locator("head").innerHTML()).not.toMatch(/Oliver\s+Wyman|\bOW\b|\binternal\b/i);
     await expect(
       page.getByRole("link", { name: /GeoSpatial Capabilities (home|overview)/ }),
     ).toBeVisible();
