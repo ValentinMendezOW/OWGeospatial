@@ -60,19 +60,6 @@ import ResultsDashboard from "./ResultsDashboard";
 
 const FALLBACK_MAX_UPLOAD_MB = 50;
 const UPLOAD_EXTENSIONS = [".csv", ".xlsx", ".xls"];
-const knownLayerNames = [
-  "locations",
-  "catchments",
-  "dissolved_coverage",
-  "analysis_extent",
-  "uncovered_area",
-  "cluster_assignments",
-  "cluster_extents",
-  "overlap",
-  "whitespace",
-  "competitors",
-  "area_of_interest",
-] as const;
 
 const fallbackProviders: Provider[] = [
   {
@@ -595,7 +582,7 @@ export default function Workbench() {
         if (["completed", "complete", "succeeded", "success"].includes(status)) {
           const result = await getAnalysisResults(analysisId);
           const layerEntries = await Promise.all(
-            knownLayerNames.map(async (name) => {
+            Object.keys(result.layers ?? {}).map(async (name) => {
               try {
                 return [name, await getAnalysisLayer(analysisId, name)] as const;
               } catch (error) {

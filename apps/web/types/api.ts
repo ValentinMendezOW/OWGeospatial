@@ -187,6 +187,7 @@ export interface AnalysisBundle {
 export interface AnalysisResultsEnvelope {
   analysis_id?: string;
   dataset_id?: string;
+  layers?: Record<string, string>;
   results?: AnalysisBundle;
   result?: AnalysisBundle;
   metrics?: Record<string, unknown>;

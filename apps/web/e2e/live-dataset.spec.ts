@@ -5,6 +5,13 @@ test("uploads, maps, and cleans the bundled messy dataset", async ({ page }) => 
   test.skip(process.env.RUN_LIVE_API !== "1", "Requires the local FastAPI service.");
   test.setTimeout(180_000);
 
+  const failedLayerRequests: string[] = [];
+  page.on("response", (response) => {
+    if (response.url().includes("/layers/") && response.status() >= 400) {
+      failedLayerRequests.push(response.url());
+    }
+  });
+
   await page.goto("/workbench");
   await page
     .locator('input[type="file"]')
@@ -37,6 +44,7 @@ test("uploads, maps, and cleans the bundled messy dataset", async ({ page }) => 
   ).toBeVisible({ timeout: 120_000 });
   await expect(page.getByText("Valid locations", { exact: true })).toBeVisible();
   await expect(page.getByLabel("Interactive analysis map")).toBeVisible();
+  expect(failedLayerRequests).toEqual([]);
   const downloadLink = page.getByRole("link", { name: /Download results ZIP/ });
   await expect(downloadLink).toHaveAttribute(
     "href",
